@@ -1,0 +1,18 @@
+# Dependencies and test output
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+
+# Design source files are not redistributed (Frontend Mentor request)
+*.fig
+*.sketch
+*.xd
+
+# Secrets never go in Git
+.env
+.env.*
+
+# OS noise
+.DS_Store
+*:Zone.Identifier

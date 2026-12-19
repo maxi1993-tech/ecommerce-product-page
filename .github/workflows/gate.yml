@@ -1,0 +1,118 @@
+# Max's approval of the tests, as a commit status named `gate`.
+# - check: marks `gate` pending, then asks for approval unless the tests are unchanged
+#   since a commit of this branch that Max already approved.
+# - approve: waits for Max in the `validation-max` environment (required reviewer: Max).
+# - publish / refuse: write the final `gate` status.
+# The factory engine reads the run title "gate <sha>", the jobs `check` and `approve`,
+# the approval history and the latest `gate` status: keep these names unchanged.
+name: gate
+run-name: gate ${{ github.event.pull_request.head.sha }}
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions: {}
+
+env:
+  SHA: ${{ github.event.pull_request.head.sha }}
+  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      statuses: write
+    outputs:
+      needs_approval: ${{ steps.compare.outputs.needs_approval }}
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Marquer gate en attente
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh api --method POST "repos/$REPO/statuses/$SHA" \
+            -f state=pending -f context=gate -f target_url="$RUN_URL" \
+            -f description="Approbation des tests en cours de vérification"
+      - name: Comparer aux tests déjà approuvés
+        id: compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          set -euo pipefail
+          approved=""
+          runs=$(gh api --method GET "repos/$REPO/actions/workflows/gate.yml/runs" \
+            -f event=pull_request -f status=success -f branch="$BRANCH" -f per_page=100 \
+            --jq '.workflow_runs[] | select(.head_branch == env.BRANCH) | "\(.id) \(.head_sha)"')
+          while read -r id sha; do
+            [ -n "$id" ] || continue
+            ok=$(gh api "repos/$REPO/actions/runs/$id/approvals" \
+              --jq 'any(.[]; .state == "approved" and .user.login == env.OWNER and any(.environments[]; .name == "validation-max"))')
+            if [ "$ok" = "true" ]; then approved="$sha"; break; fi
+          done <<< "$runs"
+          needs=true
+          if [ -n "$approved" ] && git cat-file -e "$approved^{commit}" 2>/dev/null \
+            && git diff --quiet "$approved" "$SHA" -- tests playwright.config.js package.json pnpm-lock.yaml .nvmrc .github; then
+            needs=false
+            echo "Tests inchangés depuis $approved, déjà approuvé par $OWNER."
+          else
+            echo "Approbation de $OWNER requise pour $SHA."
+          fi
+          echo "needs_approval=$needs" >> "$GITHUB_OUTPUT"
+
+  approve:
+    needs: check
+    if: needs.check.outputs.needs_approval == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: validation-max
+    steps:
+      - name: Approbation reçue
+        run: echo "Tests approuvés pour $SHA."
+
+  publish:
+    needs: [check, approve]
+    if: always() && needs.check.result == 'success' && (needs.approve.result == 'success' || needs.approve.result == 'skipped')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      statuses: write
+    steps:
+      - name: Publier gate réussi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh api --method POST "repos/$REPO/statuses/$SHA" \
+            -f state=success -f context=gate -f target_url="$RUN_URL" \
+            -f description="Tests approuvés par Max"
+
+  refuse:
+    needs: [check, approve]
+    if: always() && (needs.check.result != 'success' || (needs.approve.result != 'success' && needs.approve.result != 'skipped'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      statuses: write
+    steps:
+      - name: Publier gate refusé
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh api --method POST "repos/$REPO/statuses/$SHA" \
+            -f state=failure -f context=gate -f target_url="$RUN_URL" \
+            -f description="Approbation absente ou contrôle en échec"

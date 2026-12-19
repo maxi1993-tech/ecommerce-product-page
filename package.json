@@ -1,0 +1,22 @@
+{
+  "name": "ecommerce-product-page",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Frontend Mentor e-commerce product page in vanilla HTML, CSS and JavaScript",
+  "license": "UNLICENSED",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.28.0",
+      "onFail": "error"
+    }
+  },
+  "scripts": {
+    "start": "python3 -m http.server 4173 --bind 127.0.0.1 --directory src",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2"
+  }
+}

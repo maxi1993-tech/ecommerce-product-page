@@ -11,8 +11,8 @@ Page produit du défi Frontend Mentor « E-commerce product page ». Périmètre
 ## Dossiers
 
 - `src/` : la page (`index.html`), ses styles, ses scripts et ses ressources (`images/`, police). Rien d'autre.
-- `tests/browser/` : tests Playwright, un fichier par carte (`c-001.spec.js`), plus `smoke.spec.js`.
-- `tests/C-xxx.md` : liste publique des comportements de chaque carte, validée par Max avant les tests.
+- `tests/browser/` : tests Playwright. Aujourd'hui `smoke.spec.js` seul ; chaque carte ajoute son fichier (`c-001.spec.js`…).
+- `tests/C-xxx.md` : liste publique des comportements de chaque carte, validée par Max avant les tests, ajoutée avec la carte.
 - `design/` : maquettes JPEG du défi, pour comparer le rendu. Jamais servies.
 - `docs/` : guide de style du défi, décisions techniques et leurs tags.
 - `.github/workflows/` : `ci.yml` (tests, puis publication sur GitHub Pages depuis main) et `gate.yml` (approbation des tests par Max).
@@ -27,6 +27,9 @@ pnpm start
 ```
 
 `pnpm test` lance le serveur local tout seul. `pnpm start` sert la page sur http://127.0.0.1:4173/index.html.
+
+- Toujours pnpm, jamais npm ni npx : `devEngines` refuse les autres gestionnaires (erreur `EBADDEVENGINES`).
+- Si `node_modules/` existe déjà, l'installation peut être sautée. Dans un bac à sable où le magasin pnpm est en lecture seule, `pnpm install` échoue (`ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK`) : demander à Max de la lancer. `pnpm test` affiche alors la même erreur en vérifiant les dépendances, puis lance les tests normalement.
 
 ## Règles
 

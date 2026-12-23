@@ -16,3 +16,12 @@ blob-report/
 # OS noise
 .DS_Store
 *:Zone.Identifier
+
+# Outils et branchements créés sur le PC
+.lighthouseci/
+.claude/
+.codex/
+.agents/
+docs/inbox/
+docs/brief/
+.notes.lock

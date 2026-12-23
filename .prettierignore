@@ -1,0 +1,9 @@
+# Textes, suivi et fichiers écrits par les outils
+*.md
+backlog/
+docs/
+pnpm-lock.yaml
+test-results/
+playwright-report/
+blob-report/
+.lighthouseci/

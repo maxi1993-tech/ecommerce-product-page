@@ -7,3 +7,16 @@ test-results/
 playwright-report/
 blob-report/
 .lighthouseci/
+
+# Posés vides par le bac à sable de l'IA, jamais enregistrés
+/.bash_profile
+/.bashrc
+/.gitconfig
+/.gitmodules
+/.idea
+/.mcp.json
+/.profile
+/.ripgreprc
+/.vscode
+/.zprofile
+/.zshrc

@@ -11,14 +11,15 @@ if (os.release().toLowerCase().includes('microsoft')) {
   process.env.PATH = `${temp}:${process.env.PATH}`;
 }
 
-// Sur le PC, le Chrome léger de Playwright. GitHub garde le sien.
+// Sur le PC, la version légère du navigateur de Playwright : la complète plante dans le bac à sable de l'IA.
 const onlyCategories = ['performance', 'accessibility', 'best-practices'];
+const light = chromium
+  .executablePath()
+  .replace(/chromium-(\d+)/, 'chromium_headless_shell-$1')
+  .replace(/chrome-(\w+)\/chrome$/, 'chrome-headless-shell-$1/chrome-headless-shell');
 const chrome = process.env.CI
   ? { settings: { onlyCategories } }
-  : {
-      chromePath: chromium.executablePath(),
-      settings: { onlyCategories, chromeFlags: '--no-sandbox' },
-    };
+  : { chromePath: light, settings: { onlyCategories, chromeFlags: '--no-sandbox' } };
 
 module.exports = {
   ci: {

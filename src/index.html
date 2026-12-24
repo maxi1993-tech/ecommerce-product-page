@@ -3,24 +3,168 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- displays site properly based on user's device -->
 
     <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png" />
 
-    <title>Frontend Mentor | E-commerce product page</title>
+    <title>Fall Limited Edition Sneakers | Sneaker Company</title>
 
     <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./menu.js"></script>
   </head>
   <body>
-    <main>
-      Collections Men Women About Contact Sneaker Company Fall Limited Edition Sneakers These
-      low-profile sneakers are your perfect casual wear companion. Featuring a durable rubber outer
-      sole, they’ll withstand everything the weather can offer. $125.00 50% $250.00 0 Add to cart
+    <header class="header">
+      <button
+        type="button"
+        class="icon-button menu-open"
+        aria-label="Open menu"
+        aria-haspopup="dialog"
+        aria-expanded="false"
+      >
+        <img src="./images/icon-menu.svg" alt="" width="16" height="15" />
+      </button>
+
+      <a class="logo" href="./">
+        <img src="./images/logo.svg" alt="sneakers" width="138" height="20" />
+      </a>
+
+      <dialog class="menu" aria-label="Menu">
+        <button type="button" class="icon-button menu-close" aria-label="Close menu">
+          <img src="./images/icon-close.svg" alt="" width="14" height="15" />
+        </button>
+        <nav class="nav" aria-label="Mobile">
+          <ul>
+            <li><a href="#">Collections</a></li>
+            <li><a href="#">Men</a></li>
+            <li><a href="#">Women</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </nav>
+      </dialog>
+
+      <!-- Les mêmes liens pour grand écran : un dialog fermé resterait annoncé comme une fenêtre. -->
+      <nav class="nav nav-bar" aria-label="Main">
+        <ul>
+          <li><a href="#">Collections</a></li>
+          <li><a href="#">Men</a></li>
+          <li><a href="#">Women</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="icon-button cart" aria-label="Cart">
+        <img src="./images/icon-cart.svg" alt="" width="22" height="20" />
+      </button>
+      <img
+        class="avatar"
+        src="./images/image-avatar.png"
+        alt="Your profile"
+        width="50"
+        height="50"
+      />
+    </header>
+
+    <main class="product">
+      <div class="gallery">
+        <div class="viewer">
+          <img
+            class="large-image"
+            src="./images/image-product-1.jpg"
+            alt="Beige and white low-top sneaker on an orange backdrop, its ridged white sole shown behind"
+            width="1000"
+            height="1000"
+            fetchpriority="high"
+          />
+          <button type="button" class="arrow arrow-previous" aria-label="Previous image">
+            <img src="./images/icon-previous.svg" alt="" width="12" height="18" />
+          </button>
+          <button type="button" class="arrow arrow-next" aria-label="Next image">
+            <img src="./images/icon-next.svg" alt="" width="13" height="18" />
+          </button>
+        </div>
+
+        <ul class="thumbnails" aria-label="Product thumbnails">
+          <li>
+            <img
+              src="./images/image-product-1-thumbnail.jpg"
+              alt="Sneaker with its sole shown behind"
+              width="88"
+              height="88"
+            />
+          </li>
+          <li>
+            <img
+              src="./images/image-product-2-thumbnail.jpg"
+              alt="Pair of sneakers on two pale stones behind a dry branch"
+              width="88"
+              height="88"
+            />
+          </li>
+          <li>
+            <img
+              src="./images/image-product-3-thumbnail.jpg"
+              alt="Sneaker balanced on two stones over a curled orange sheet"
+              width="88"
+              height="88"
+            />
+          </li>
+          <li>
+            <img
+              src="./images/image-product-4-thumbnail.jpg"
+              alt="Side view of the sneaker resting on stacked stones"
+              width="88"
+              height="88"
+            />
+          </li>
+        </ul>
+      </div>
+
+      <div class="details">
+        <p class="brand">Sneaker Company</p>
+        <h1>Fall Limited Edition Sneakers</h1>
+        <p class="description">
+          These low-profile sneakers are your perfect casual wear companion. Featuring a durable
+          rubber outer sole, they’ll withstand everything the weather can offer.
+        </p>
+
+        <div class="prices">
+          <p>
+            <span class="visually-hidden">Current price:</span>
+            <span class="price">$125.00</span>
+          </p>
+          <p>
+            <span class="visually-hidden">Discount:</span>
+            <span class="discount">50%</span>
+          </p>
+          <p class="old-price">
+            <span class="visually-hidden">Original price:</span>
+            <s>$250.00</s>
+          </p>
+        </div>
+
+        <div class="purchase">
+          <div class="quantity">
+            <button type="button" class="icon-button" aria-label="Decrease quantity">
+              <img src="./images/icon-minus.svg" alt="" width="12" height="4" />
+            </button>
+            <span><span class="visually-hidden">Quantity:</span> 0</span>
+            <button type="button" class="icon-button" aria-label="Increase quantity">
+              <img src="./images/icon-plus.svg" alt="" width="12" height="12" />
+            </button>
+          </div>
+          <button type="button" class="add-to-cart">
+            <img src="./images/icon-cart.svg" alt="" width="22" height="20" />
+            Add to cart
+          </button>
+        </div>
+      </div>
     </main>
 
     <footer class="attribution">
       Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. Coded
-      by <a href="#">Your Name Here</a>.
+      by <a href="https://github.com/maxi1993-tech">maxi1993-tech</a>. Demo store: the product and
+      the links are fictional.
     </footer>
   </body>
 </html>

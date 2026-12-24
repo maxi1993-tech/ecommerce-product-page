@@ -1,12 +1,13 @@
 ---
 id: TASK-1
 title: Voir la fiche produit sur téléphone et ordinateur
-status: À faire
+status: À essayer
 assignee: []
 created_date: '2026-12-23T19:00:46Z'
-updated_date: '2026-12-24T11:47:19Z'
+updated_date: '2026-12-24T14:51:04Z'
 field_updated_at:
-  content: '2026-12-24T11:47:19.143Z'
+  status: '2026-12-24T14:41:50.606Z'
+  content: '2026-12-24T14:51:04.953Z'
 labels:
   - simple
   - html
@@ -35,6 +36,23 @@ ordinal: 1000
 workflow_history:
   - at: '2026-12-23T19:00:46Z'
     status: À faire
+  - at: '2026-12-24T14:00:56Z'
+    from: À faire
+    status: En cours
+  - at: '2026-12-24T14:05:14Z'
+    checked: {ac: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]}
+  - at: '2026-12-24T14:05:14Z'
+    from: En cours
+    status: Relecture
+  - at: '2026-12-24T14:12:46Z'
+    from: Relecture
+    status: En cours
+  - at: '2026-12-24T14:18:35Z'
+    from: En cours
+    status: Relecture
+  - at: '2026-12-24T14:41:50Z'
+    from: Relecture
+    status: À essayer
 ---
 
 ## Description
@@ -63,22 +81,43 @@ Changer d’image, galerie en grand, quantité et panier qui réagissent. Les fl
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 L’onglet affiche « Fall Limited Edition Sneakers | Sneaker Company »
-- [ ] #2 À 1440 px, l’en-tête montre le logo « sneakers », un bouton « Cart » et l’avatar
-- [ ] #3 À 1440 px, la navigation montre une fois chacun, dans l’ordre : Collections, Men, Women, About, Contact
-- [ ] #4 À 1440 px, un seul titre principal « Fall Limited Edition Sneakers », précédé de « Sneaker Company », et la description exacte de la page de départ, apostrophe de « they’ll » comprise
-- [ ] #5 À 1440 px, on lit le prix « $125.00 », la remise « 50% » et l’ancien prix « $250.00 » barré
-- [ ] #6 À 1440 px, la grande image a un texte qui décrit le produit, ni vide ni nom de fichier, et quatre miniatures la suivent
-- [ ] #7 À 1440 px, le survol de « Women » fait apparaître un trait orange sous le lien
-- [ ] #8 À 1440 px, Tab parcourt le logo, les cinq liens puis « Cart », dans l’ordre visuel, avec un contour visible
-- [ ] #9 À 375 px, les cinq liens sont cachés et un bouton « Open menu » est visible
-- [ ] #10 À 375 px, clic ou Entrée sur « Open menu » montre les cinq liens dans un panneau à gauche, le reste est assombri et hors d’atteinte du clavier ; « Close menu » ou Échap referme et le focus revient sur « Open menu »
-- [ ] #11 Le fichier de police du site est chargé et le titre s’affiche en Kumbh Sans, sans requête vers un autre site
-- [ ] #12 Le pied de page dit « Coded by maxi1993-tech », avec un lien vers https://github.com/maxi1993-tech, et « Demo store: the product and the links are fictional. » ; « Your Name Here » n’apparaît plus
-- [ ] #13 À 375 px, menu ouvert, axe ne trouve aucune faute
+- [x] #1 L’onglet affiche « Fall Limited Edition Sneakers | Sneaker Company »
+- [x] #2 À 1440 px, l’en-tête montre le logo « sneakers », un bouton « Cart » et l’avatar
+- [x] #3 À 1440 px, la navigation montre une fois chacun, dans l’ordre : Collections, Men, Women, About, Contact
+- [x] #4 À 1440 px, un seul titre principal « Fall Limited Edition Sneakers », précédé de « Sneaker Company », et la description exacte de la page de départ, apostrophe de « they’ll » comprise
+- [x] #5 À 1440 px, on lit le prix « $125.00 », la remise « 50% » et l’ancien prix « $250.00 » barré
+- [x] #6 À 1440 px, la grande image a un texte qui décrit le produit, ni vide ni nom de fichier, et quatre miniatures la suivent
+- [x] #7 À 1440 px, le survol de « Women » fait apparaître un trait orange sous le lien
+- [x] #8 À 1440 px, Tab parcourt le logo, les cinq liens puis « Cart », dans l’ordre visuel, avec un contour visible
+- [x] #9 À 375 px, les cinq liens sont cachés et un bouton « Open menu » est visible
+- [x] #10 À 375 px, clic ou Entrée sur « Open menu » montre les cinq liens dans un panneau à gauche, le reste est assombri et hors d’atteinte du clavier ; « Close menu » ou Échap referme et le focus revient sur « Open menu »
+- [x] #11 Le fichier de police du site est chargé et le titre s’affiche en Kumbh Sans, sans requête vers un autre site
+- [x] #12 Le pied de page dit « Coded by maxi1993-tech », avec un lien vers https://github.com/maxi1993-tech, et « Demo store: the product and the links are fictional. » ; « Your Name Here » n’apparaît plus
+- [x] #13 À 375 px, menu ouvert, axe ne trouve aucune faute
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Fait : en-tête corrigé (nowrap retiré, marge du logo), tests 2 (texte 200 %) et 6 (rapport de l’image) ajoutés ; check vert. Relecture 1 (Opus) refusée pour l’en-tête, relecture 2 (Opus) confirmée, moteur WebKit compris. Essai par Max le 2026-12-24 : tout marche.
+Reste : envoi, approbation, fusion, vérification en ligne. Miniature active et taille du dessin des flèches laissées à TASK-2.
+Non essayé : Safari réel, vrai téléphone, lecteur d’écran.
+<!-- SECTION:NOTES:END -->
 
 ## Validation
 
 Validée par Max le 2026-12-24.
 Empreinte : fae9be1f4569b85e7e4c63eec222e0d15b306c1fdb14e47f687feae9051e78c6
+
+## Tests corrigés
+
+- 2026-12-24 · tests/browser/product-page.spec.js · La relecture a montré que les tests laissent passer un en-tête cassé avec le texte à 200 % et une grande image haute de 1000 px : ajouter ces deux vérifications, sans toucher aux tests existants.
+
+## Tests scellés
+
+- tests/browser/product-page.spec.js : 528687f4c28d56471457d30b59c42b15efb543d030b3f67601a92b355959b299
+
+## Relecture
+
+- refusé · version 157999ff5814ff4eb474157d05638c29b240df04 · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
+- confirmé · version 472913efa35bc5dc4504e29068f1cb582cde5a2b · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6

@@ -1,12 +1,12 @@
 ---
 id: TASK-6
 title: Retirer les maquettes du dépôt public
-status: À essayer
+status: Terminé
 assignee: []
 created_date: '2026-12-24T11:47:19Z'
-updated_date: '2026-12-24T12:22:46Z'
+updated_date: '2026-12-24T12:39:10Z'
 field_updated_at:
-  status: '2026-12-24T12:22:46.735Z'
+  status: '2026-12-24T12:39:10.041Z'
   content: '2026-12-24T12:22:46.631Z'
 labels:
   - simple
@@ -46,6 +46,9 @@ workflow_history:
   - at: '2026-12-24T12:22:46Z'
     from: Relecture
     status: À essayer
+  - at: '2026-12-24T12:39:10Z'
+    from: À essayer
+    status: Terminé
 ---
 
 ## Description

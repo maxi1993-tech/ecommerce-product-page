@@ -7,7 +7,8 @@
 | Pourquoi ce choix | `decisions/` |
 | Un problème déjà vu et sa cause | `bugs/` |
 | Comment le logiciel est construit | `architecture.md`, au premier besoin |
-| Maquettes, couleurs, police | `design/`, au premier besoin |
+| Couleurs, police | `design/` |
+| Maquettes | `brief/`, seulement sur le PC |
 
 | J’écris | Je le mets dans |
 |---|---|

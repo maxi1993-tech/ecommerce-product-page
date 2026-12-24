@@ -2,7 +2,7 @@
 
 Solution au défi [Frontend Mentor — E-commerce product page](https://www.frontendmentor.io/challenges/ecommerce-product-page-UPsZ9MJp6) : galerie, lightbox et panier en HTML, CSS et JavaScript natifs.
 
-Site publié : https://maxi1993-tech.github.io/ecommerce-product-page/ (après la première publication).
+Site publié : https://maxi1993-tech.github.io/ecommerce-product-page/.
 
 Contenu de démonstration : le produit, les liens du menu et le bouton Checkout sont fictifs. Aucun paiement, aucune donnée enregistrée.
 

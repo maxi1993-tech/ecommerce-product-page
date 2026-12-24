@@ -4,10 +4,10 @@ title: Voir la fiche produit sur téléphone et ordinateur
 status: À essayer
 assignee: []
 created_date: '2026-12-23T19:00:46Z'
-updated_date: '2026-12-24T14:41:50Z'
+updated_date: '2026-12-24T14:51:04Z'
 field_updated_at:
   status: '2026-12-24T14:41:50.606Z'
-  content: '2026-12-24T14:41:50.606Z'
+  content: '2026-12-24T14:51:04.953Z'
 labels:
   - simple
   - html
@@ -99,9 +99,9 @@ Changer d’image, galerie en grand, quantité et panier qui réagissent. Les fl
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-Fait : en-tête corrigé (nowrap retiré, marge du logo), tests 2 (texte 200 %) et 6 (rapport de l’image) ajoutés ; check vert. Relecture 1 (Opus) refusée pour l’en-tête, relecture 2 (Opus) confirmée, moteur WebKit compris.
-Reste : essai par Max, puis envoi ; miniature active laissée à TASK-2.
-À juger à l’essai : à 900 px et texte à 200 %, l’avatar passe seul à la ligne, à gauche. Non essayé : Safari réel, vrai téléphone, lecteur d’écran.
+Fait : en-tête corrigé (nowrap retiré, marge du logo), tests 2 (texte 200 %) et 6 (rapport de l’image) ajoutés ; check vert. Relecture 1 (Opus) refusée pour l’en-tête, relecture 2 (Opus) confirmée, moteur WebKit compris. Essai par Max le 2026-12-24 : tout marche.
+Reste : envoi, approbation, fusion, vérification en ligne. Miniature active et taille du dessin des flèches laissées à TASK-2.
+Non essayé : Safari réel, vrai téléphone, lecteur d’écran.
 <!-- SECTION:NOTES:END -->
 
 ## Validation

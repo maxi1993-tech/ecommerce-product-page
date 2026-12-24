@@ -1,14 +1,14 @@
 ---
 id: TASK-2
 title: Changer l’image du produit
-status: Relecture
+status: À essayer
 assignee: []
 created_date: '2026-12-23T19:00:46Z'
-updated_date: '2026-12-24T15:44:21Z'
+updated_date: '2026-12-24T15:47:46Z'
 field_updated_at:
-  status: '2026-12-24T15:44:21.547Z'
+  status: '2026-12-24T15:47:46.058Z'
   labels: '2026-12-24T15:36:26.189Z'
-  content: '2026-12-24T15:44:21.430Z'
+  content: '2026-12-24T15:47:46.058Z'
 labels:
   - simple
   - html
@@ -42,6 +42,9 @@ workflow_history:
   - at: '2026-12-24T15:44:21Z'
     from: En cours
     status: Relecture
+  - at: '2026-12-24T15:47:46Z'
+    from: Relecture
+    status: À essayer
 ---
 
 ## Description
@@ -91,9 +94,9 @@ Avant : lancer pnpm start, puis ouvrir http://127.0.0.1:4173/index.html.
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-Fait : suivi en attente enregistré à part, 10 tests puis code (src/gallery.js), check vert, page regardée à 375, 800, 1440 px et essayée dans WebKit 27.2 (clic sur une miniature). Auteur du code : claude-sonnet-5-6.
-Reste : relecture indépendante, puis essai par Max. Non essayé : Safari réel, VoiceOver, vrai téléphone ; annonce « list » non remesurée sur le code final (mesure de la préparation).
-Piège : les tests du projet tournent dans Chromium et contrôlent le style de la puce, pas l’annonce de Safari.
+Fait : code, dix tests, relecture confirmée par Opus sans défaut. Sur le code final, WebKit 27.2 (moteur de Safari) annonce « list », 4 éléments.
+Reste : essai par Max, envoi, fusion, vérification en ligne. À regarder à l’essai : à 1440 px, l’image des miniatures fait 84 px au lieu de 88 sur la maquette, la bordure étant prise à l’intérieur.
+Non essayé : Safari réel, VoiceOver, vrai téléphone.
 <!-- SECTION:NOTES:END -->
 
 ## Validation
@@ -104,3 +107,7 @@ Empreinte : ada01466f370d915ecdb0b4fbad97cd258eeed1a71fb1c6afd45d243856c0fb4
 ## Tests scellés
 
 - tests/browser/gallery.spec.js : 3437497b8b7ff17422754575b7882cfcdc7d71c9548888e9b38eca08df74bfd6
+
+## Relecture
+
+- confirmé · version a72d6f85bbefbd5b8e3fe5c229a6b59c2e29af89 · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6

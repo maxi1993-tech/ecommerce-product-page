@@ -1,13 +1,13 @@
 ---
 id: TASK-1
 title: Voir la fiche produit sur téléphone et ordinateur
-status: À essayer
+status: Terminé
 assignee: []
 created_date: '2026-12-23T19:00:46Z'
-updated_date: '2026-12-24T14:51:04Z'
+updated_date: '2026-12-24T15:11:41Z'
 field_updated_at:
-  status: '2026-12-24T14:41:50.606Z'
-  content: '2026-12-24T14:51:04.953Z'
+  status: '2026-12-24T15:03:22.122Z'
+  content: '2026-12-24T15:11:41.990Z'
 labels:
   - simple
   - html
@@ -53,6 +53,9 @@ workflow_history:
   - at: '2026-12-24T14:41:50Z'
     from: Relecture
     status: À essayer
+  - at: '2026-12-24T15:03:22Z'
+    from: À essayer
+    status: Terminé
 ---
 
 ## Description
@@ -99,8 +102,8 @@ Changer d’image, galerie en grand, quantité et panier qui réagissent. Les fl
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-Fait : en-tête corrigé (nowrap retiré, marge du logo), tests 2 (texte 200 %) et 6 (rapport de l’image) ajoutés ; check vert. Relecture 1 (Opus) refusée pour l’en-tête, relecture 2 (Opus) confirmée, moteur WebKit compris. Essai par Max le 2026-12-24 : tout marche.
-Reste : envoi, approbation, fusion, vérification en ligne. Miniature active et taille du dessin des flèches laissées à TASK-2.
+Fait : page en ligne et vérifiée le 2026-12-24, identique à main. Relecture 1 (Opus) refusée pour l’en-tête à 200 %, relecture 2 confirmée. Essai par Max : tout marche.
+Laissé à TASK-2 : miniature active, taille du dessin des flèches. Laissé à TASK-5 : survol de l’icône du panier.
 Non essayé : Safari réel, vrai téléphone, lecteur d’écran.
 <!-- SECTION:NOTES:END -->
 

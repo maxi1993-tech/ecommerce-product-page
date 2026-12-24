@@ -1,13 +1,13 @@
 ---
 id: TASK-1
 title: Voir la fiche produit sur téléphone et ordinateur
-status: Relecture
+status: À essayer
 assignee: []
 created_date: '2026-12-23T19:00:46Z'
-updated_date: '2026-12-24T14:18:35Z'
+updated_date: '2026-12-24T14:41:50Z'
 field_updated_at:
-  status: '2026-12-24T14:18:35.185Z'
-  content: '2026-12-24T14:18:35.185Z'
+  status: '2026-12-24T14:41:50.606Z'
+  content: '2026-12-24T14:41:50.606Z'
 labels:
   - simple
   - html
@@ -50,6 +50,9 @@ workflow_history:
   - at: '2026-12-24T14:18:35Z'
     from: En cours
     status: Relecture
+  - at: '2026-12-24T14:41:50Z'
+    from: Relecture
+    status: À essayer
 ---
 
 ## Description
@@ -96,19 +99,15 @@ Changer d’image, galerie en grand, quantité et panier qui réagissent. Les fl
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-Fait : en-tête corrigé (nowrap retiré, marge du logo), tests 2 (texte 200 %) et 6 (rapport de l’image) ajoutés ; check vert, 100 % identique au pixel. Relecture 1 (Opus) : refusée pour l’en-tête.
-Reste : nouvelle relecture, essai par Max ; miniature active laissée à TASK-2.
-Piège : à 200 %, l’en-tête passe sur 2 ou 3 lignes (avatar seul à 900 px), voulu ; moteur de Safari non essayé.
+Fait : en-tête corrigé (nowrap retiré, marge du logo), tests 2 (texte 200 %) et 6 (rapport de l’image) ajoutés ; check vert. Relecture 1 (Opus) refusée pour l’en-tête, relecture 2 (Opus) confirmée, moteur WebKit compris.
+Reste : essai par Max, puis envoi ; miniature active laissée à TASK-2.
+À juger à l’essai : à 900 px et texte à 200 %, l’avatar passe seul à la ligne, à gauche. Non essayé : Safari réel, vrai téléphone, lecteur d’écran.
 <!-- SECTION:NOTES:END -->
 
 ## Validation
 
 Validée par Max le 2026-12-24.
 Empreinte : fae9be1f4569b85e7e4c63eec222e0d15b306c1fdb14e47f687feae9051e78c6
-
-## Relecture
-
-- refusé · version 157999ff5814ff4eb474157d05638c29b240df04 · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
 
 ## Tests corrigés
 
@@ -117,3 +116,8 @@ Empreinte : fae9be1f4569b85e7e4c63eec222e0d15b306c1fdb14e47f687feae9051e78c6
 ## Tests scellés
 
 - tests/browser/product-page.spec.js : 528687f4c28d56471457d30b59c42b15efb543d030b3f67601a92b355959b299
+
+## Relecture
+
+- refusé · version 157999ff5814ff4eb474157d05638c29b240df04 · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
+- confirmé · version 472913efa35bc5dc4504e29068f1cb582cde5a2b · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6

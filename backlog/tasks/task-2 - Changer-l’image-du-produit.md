@@ -1,14 +1,14 @@
 ---
 id: TASK-2
 title: Changer l’image du produit
-status: À essayer
+status: Terminé
 assignee: []
 created_date: '2026-12-23T19:00:46Z'
-updated_date: '2026-12-24T16:00:07Z'
+updated_date: '2026-12-24T16:19:12Z'
 field_updated_at:
-  status: '2026-12-24T16:00:07.082Z'
+  status: '2026-12-24T16:19:12.567Z'
   labels: '2026-12-24T15:36:26.189Z'
-  content: '2026-12-24T16:00:07.082Z'
+  content: '2026-12-24T16:19:12.721Z'
 labels:
   - simple
   - html
@@ -54,6 +54,9 @@ workflow_history:
   - at: '2026-12-24T16:00:07Z'
     from: Relecture
     status: À essayer
+  - at: '2026-12-24T16:19:12Z'
+    from: À essayer
+    status: Terminé
 ---
 
 ## Description
@@ -103,9 +106,8 @@ Avant : lancer pnpm start, puis ouvrir http://127.0.0.1:4173/index.html.
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-Fait : essai par Max le 2026-12-24, tout marche ; photos des miniatures corrigées à sa demande, 87,88 px pour 88 sur la maquette. Relecture 2 (Opus) confirmée, sans défaut.
-Reste : coup d’œil de Max aux miniatures, envoi, approbation, fusion, vérification en ligne.
-Non essayé : Safari réel, VoiceOver, vrai téléphone.
+Fait : page en ligne et vérifiée le 2026-12-24, identique à main. Essai par Max : tout marche, photos des miniatures corrigées à sa demande (87,88 px pour 88). Deux relectures (Opus) confirmées.
+Laissé à TASK-3 : test miniature puis flèche. Laissé à DRAFT-1 : Safari réel, lecteur d’écran, vrai téléphone.
 <!-- SECTION:NOTES:END -->
 
 ## Validation

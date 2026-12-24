@@ -39,6 +39,26 @@ test('2 - l’en-tête montre le logo, le panier et l’avatar', async ({ page }
   await expect(header.getByRole('img', { name: 'Your profile' })).toBeVisible();
 });
 
+for (const width of [800, 1000]) {
+  test(`2 - à ${width} px avec le texte à 200 %, l’en-tête reste entier`, async ({ page }) => {
+    await openAt(page, width);
+    await page.addStyleTag({ content: 'html { font-size: 200% }' });
+    const header = page.getByRole('banner');
+    await expect(header.getByRole('img', { name: 'sneakers', exact: true })).toHaveCSS(
+      'width',
+      '138px',
+    );
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow, 'la page dépasse en largeur').toBeLessThanOrEqual(0);
+    await expect(header.getByRole('button', { name: 'Cart', exact: true })).toBeInViewport({
+      ratio: 1,
+    });
+    await expect(header.getByRole('img', { name: 'Your profile' })).toBeInViewport({ ratio: 1 });
+  });
+}
+
 test('3 - la navigation montre les cinq liens une fois, dans l’ordre', async ({ page }) => {
   await openAt(page, 1440);
   const nav = page.getByRole('navigation');
@@ -84,6 +104,19 @@ test('6 - la grande image est décrite et quatre miniatures la suivent', async (
   for (const thumbnail of await thumbnails.all()) {
     await expect(thumbnail).toBeVisible();
     expect((await thumbnail.boundingBox()).y).toBeGreaterThan(largeBox.y + largeBox.height);
+  }
+});
+
+test('6 - la grande image est carrée sur ordinateur et en 5/4 sur téléphone', async ({ page }) => {
+  for (const [width, ratio] of [
+    [1440, 1],
+    [375, 5 / 4],
+  ]) {
+    await openAt(page, width);
+    const large = page.getByRole('main').getByRole('img').first();
+    await expect(large).toBeVisible();
+    const box = await large.boundingBox();
+    expect(box.width / box.height, `rapport à ${width} px`).toBeCloseTo(ratio, 2);
   }
 });
 

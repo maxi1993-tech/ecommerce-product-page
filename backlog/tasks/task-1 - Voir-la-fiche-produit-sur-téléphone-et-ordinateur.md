@@ -1,13 +1,13 @@
 ---
 id: TASK-1
 title: Voir la fiche produit sur téléphone et ordinateur
-status: En cours
+status: Relecture
 assignee: []
 created_date: '2026-12-23T19:00:46Z'
-updated_date: '2026-12-24T14:12:46Z'
+updated_date: '2026-12-24T14:18:35Z'
 field_updated_at:
-  status: '2026-12-24T14:12:46.667Z'
-  content: '2026-12-24T14:12:46.667Z'
+  status: '2026-12-24T14:18:35.185Z'
+  content: '2026-12-24T14:18:35.185Z'
 labels:
   - simple
   - html
@@ -47,6 +47,9 @@ workflow_history:
   - at: '2026-12-24T14:12:46Z'
     from: Relecture
     status: En cours
+  - at: '2026-12-24T14:18:35Z'
+    from: En cours
+    status: Relecture
 ---
 
 ## Description
@@ -93,11 +96,9 @@ Changer d’image, galerie en grand, quantité et panier qui réagissent. Les fl
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-Fait : page, menu dialog, police, 13 tests ; check vert. Relecture 1 par Opus : refusée, un défaut.
-À corriger : à 800 px, texte seul à 200 % (moteur de Safari), l’en-tête dépasse de 185 px, « Cart » est coupé, l’avatar sort et le logo tombe à 0 px. À 1000 px, le logo disparaît sans dépassement. Rejouer dans Chromium : html { font-size: 200% }. Cause : .header en nowrap dès 50em, seul le logo rétrécit. Piste essayée : flex-wrap: wrap sur .header et flex-shrink: 0 sur .logo.
-Tests à ajouter (fichier scellé, passer par card.js unseal avec la raison) : à 800 et 1000 px, texte à 200 %, rien ne dépasse et le logo garde sa largeur ; grande image carrée à 1440 px et 5/4 à 375 px, car sans height: auto elle fait 1000 px de haut et les 21 tests restent verts.
-Zoom à 800 px : aucun défaut, de 50 à 400 %.
-Reste : correction, nouvelle relecture, essai par Max ; miniature active laissée à TASK-2.
+Fait : en-tête corrigé (nowrap retiré, marge du logo), tests 2 (texte 200 %) et 6 (rapport de l’image) ajoutés ; check vert, 100 % identique au pixel. Relecture 1 (Opus) : refusée pour l’en-tête.
+Reste : nouvelle relecture, essai par Max ; miniature active laissée à TASK-2.
+Piège : à 200 %, l’en-tête passe sur 2 ou 3 lignes (avatar seul à 900 px), voulu ; moteur de Safari non essayé.
 <!-- SECTION:NOTES:END -->
 
 ## Validation
@@ -105,10 +106,14 @@ Reste : correction, nouvelle relecture, essai par Max ; miniature active laissé
 Validée par Max le 2026-12-24.
 Empreinte : fae9be1f4569b85e7e4c63eec222e0d15b306c1fdb14e47f687feae9051e78c6
 
-## Tests scellés
-
-- tests/browser/product-page.spec.js : 9abc599ae28cdbde2cdd04b15c00e11115ac1aded6fe2756a5c00a96e2de5c77
-
 ## Relecture
 
 - refusé · version 157999ff5814ff4eb474157d05638c29b240df04 · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
+
+## Tests corrigés
+
+- 2026-12-24 · tests/browser/product-page.spec.js · La relecture a montré que les tests laissent passer un en-tête cassé avec le texte à 200 % et une grande image haute de 1000 px : ajouter ces deux vérifications, sans toucher aux tests existants.
+
+## Tests scellés
+
+- tests/browser/product-page.spec.js : 528687f4c28d56471457d30b59c42b15efb543d030b3f67601a92b355959b299

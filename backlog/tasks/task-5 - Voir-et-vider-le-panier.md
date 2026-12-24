@@ -4,6 +4,9 @@ title: Voir et vider le panier
 status: À faire
 assignee: []
 created_date: '2026-12-23T19:00:46Z'
+updated_date: '2026-12-24T15:23:44Z'
+field_updated_at:
+  content: '2026-12-24T15:23:44.033Z'
 labels:
   - simple
 dependencies:
@@ -23,3 +26,14 @@ L’icône du panier ouvre un volet avec la ligne du produit et son total. La co
 ### Recette d’essai
 Ouvrir le panier, lire « $125.00 x 3 $375.00 », le vider et lire « Your cart is empty. ».
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+À prévoir en préparant la carte :
+- À trancher avec Max : Checkout affiche-t-il « Démo : aucun paiement » ? La spec recommande oui.
+- À trancher avec Max, contraste : la corbeille fournie (#C3CAD9) donne 1,64 sur blanc, pour 3 demandés. Suivre la maquette ou foncer.
+- Étiquette « calcul » et un fichier de test .test.js : la carte calcule un total.
+- Survol de l’icône du panier, plus foncée sur docs/brief/active-states-basket-filled.jpg : pas fait dans TASK-1.
+- Vérifier le volet à 320 px, avec le texte à 200 %, et la fermeture avec Échap.
+<!-- SECTION:NOTES:END -->

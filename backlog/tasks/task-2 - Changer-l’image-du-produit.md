@@ -1,14 +1,14 @@
 ---
 id: TASK-2
 title: Changer l’image du produit
-status: Relecture
+status: À essayer
 assignee: []
 created_date: '2026-12-23T19:00:46Z'
-updated_date: '2026-12-24T15:57:36Z'
+updated_date: '2026-12-24T16:00:07Z'
 field_updated_at:
-  status: '2026-12-24T15:57:36.012Z'
+  status: '2026-12-24T16:00:07.082Z'
   labels: '2026-12-24T15:36:26.189Z'
-  content: '2026-12-24T15:57:36.012Z'
+  content: '2026-12-24T16:00:07.082Z'
 labels:
   - simple
   - html
@@ -51,6 +51,9 @@ workflow_history:
   - at: '2026-12-24T15:57:36Z'
     from: En cours
     status: Relecture
+  - at: '2026-12-24T16:00:07Z'
+    from: Relecture
+    status: À essayer
 ---
 
 ## Description
@@ -100,8 +103,8 @@ Avant : lancer pnpm start, puis ouvrir http://127.0.0.1:4173/index.html.
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-Fait : photos des miniatures à 87,88 px à 1440 px (demande de Max à l'essai), test ajouté, check vert, page regardée à 375, 800 et 1440 px.
-Reste : relecture indépendante, nouvel essai de Max, envoi, fusion, vérification en ligne.
+Fait : essai par Max le 2026-12-24, tout marche ; photos des miniatures corrigées à sa demande, 87,88 px pour 88 sur la maquette. Relecture 2 (Opus) confirmée, sans défaut.
+Reste : coup d’œil de Max aux miniatures, envoi, approbation, fusion, vérification en ligne.
 Non essayé : Safari réel, VoiceOver, vrai téléphone.
 <!-- SECTION:NOTES:END -->
 
@@ -110,10 +113,6 @@ Non essayé : Safari réel, VoiceOver, vrai téléphone.
 Validée par Max le 2026-12-24.
 Empreinte : ada01466f370d915ecdb0b4fbad97cd258eeed1a71fb1c6afd45d243856c0fb4
 
-## Relecture
-
-- confirmé · version a72d6f85bbefbd5b8e3fe5c229a6b59c2e29af89 · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
-
 ## Tests corrigés
 
 - 2026-12-24 · tests/browser/gallery.spec.js · aucun test ne vérifie la taille de la photo des miniatures : ajouter cette vérification, sans toucher aux autres tests
@@ -121,3 +120,8 @@ Empreinte : ada01466f370d915ecdb0b4fbad97cd258eeed1a71fb1c6afd45d243856c0fb4
 ## Tests scellés
 
 - tests/browser/gallery.spec.js : 324162608d011e15bca1f363e1eb74c5e2a0a2add7f8d8ab416b9f180f624d87
+
+## Relecture
+
+- confirmé · version a72d6f85bbefbd5b8e3fe5c229a6b59c2e29af89 · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
+- confirmé · version 48bcb1f2e883df0ff138cb095974ff971efc50e9 · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6

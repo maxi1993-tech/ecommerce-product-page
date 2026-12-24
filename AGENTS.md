@@ -22,7 +22,7 @@ Page produit du défi Frontend Mentor « E-commerce product page ».
 
 - HTML, CSS et JavaScript natifs, en modules. Pas de framework, pas de construction. Le site publié est `src/` tel quel, sans aucun paquet.
 - Node selon `.nvmrc`, pnpm selon `package.json`. Toujours pnpm, jamais npm ni npx. Python 3 sert la page en local.
-- `src/` : la page, son style, ses scripts, ses images. `tests/browser/` : tests dans le navigateur. `docs/design/` : maquettes à comparer, jamais servies.
+- `src/` : la page, son style, ses scripts, ses images. `tests/browser/` : tests dans le navigateur. `docs/design/` : guide de style. `docs/brief/` : maquettes à comparer, jamais servies ni envoyées.
 
 ## Commandes essayées
 

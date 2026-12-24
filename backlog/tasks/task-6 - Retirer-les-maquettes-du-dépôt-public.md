@@ -1,12 +1,13 @@
 ---
 id: TASK-6
 title: Retirer les maquettes du dépôt public
-status: En cours
+status: Relecture
 assignee: []
 created_date: '2026-12-24T11:47:19Z'
-updated_date: '2026-12-24T12:18:57Z'
+updated_date: '2026-12-24T12:19:55Z'
 field_updated_at:
-  status: '2026-12-24T12:18:57.042Z'
+  status: '2026-12-24T12:19:55.694Z'
+  content: '2026-12-24T12:19:55.594Z'
 labels:
   - simple
   - maintenance
@@ -37,6 +38,11 @@ workflow_history:
   - at: '2026-12-24T12:18:57Z'
     from: À faire
     status: En cours
+  - at: '2026-12-24T12:19:55Z'
+    checked: {ac: [1, 2, 3, 4]}
+  - at: '2026-12-24T12:19:55Z'
+    from: En cours
+    status: Relecture
 ---
 
 ## Description
@@ -60,21 +66,16 @@ La licence de Frontend Mentor interdit de distribuer les fichiers de maquette d�
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Aucune maquette .jpg n’est suivie par Git dans docs/, et les 10 images sont dans docs/brief/, identiques
-- [ ] #2 AGENTS.md, docs/spec.md et la carte TASK-1 mènent aux images de docs/brief/
-- [ ] #3 Le README ne dit plus que le site attend sa première publication
-- [ ] #4 Une décision datée explique le choix, et le contrôle complet du site est vert
+- [x] #1 Aucune maquette .jpg n’est suivie par Git dans docs/, et les 10 images sont dans docs/brief/, identiques
+- [x] #2 AGENTS.md, docs/spec.md et la carte TASK-1 mènent aux images de docs/brief/
+- [x] #3 Le README ne dit plus que le site attend sa première publication
+- [x] #4 Une décision datée explique le choix, et le contrôle complet du site est vert
 <!-- AC:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-Pas commencée. Les 10 images sont déjà copiées dans docs/brief/, copies vérifiées identiques. Pas de `red` : carte de maintenance.
-- `git rm` des 10 fichiers docs/design/*.jpg, nommés un par un. Garder docs/design/style-guide.md. Vérifier avant que chaque copie est identique dans docs/brief/.
-- docs/spec.md:12 : `docs/brief/*.jpg`, seulement sur le PC. AGENTS.md:25 : `docs/design/` est le guide de style, `docs/brief/` les maquettes à comparer, jamais envoyées.
-- README.md:7 : le site est en ligne, retirer « (après la première publication) ».
-- Une décision datée, avec le script de l’usine : `node ../../scripts/notes.js new decision "Les maquettes ne sont plus publiées" --tags design,images`, remplir, `active`, puis `file`.
-- CHANGELOG.md : une ligne en tête.
+Fait : maquettes retirées de Git (copies identiques dans docs/brief/), renvois, README, décision, journal ; contrôle complet vert. Reste : relecture. Piège : l’historique garde les maquettes.
 <!-- SECTION:NOTES:END -->
 
 ## Validation

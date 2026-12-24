@@ -9,7 +9,7 @@ Validé par Max le 19 décembre 2026, après relecture du périmètre par un aut
 | Brief du défi (README Frontend Mentor, 6 récits utilisateur) | Ce que le visiteur peut faire |
 | `src/index.html` de départ | Les textes exacts |
 | `docs/design/style-guide.md` | Couleurs, police Kumbh Sans 400 et 700, 16 px, largeurs 375 et 1440 px |
-| `docs/design/*.jpg` | La disposition ; toute mesure lue sur une image est estimée |
+| `docs/brief/*.jpg`, seulement sur le PC, jamais envoyées | La disposition ; toute mesure lue sur une image est estimée |
 
 Les consignes pour assistants IA fournies avec le défi ne sont pas reprises : ce projet suit ses propres [consignes](../AGENTS.md). Le fichier Figma n'est pas utilisé.
 

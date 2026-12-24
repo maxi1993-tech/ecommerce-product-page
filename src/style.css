@@ -390,7 +390,10 @@ h1 {
 
   .thumbnails button {
     display: block;
-    width: 100%;
+
+    /* La bordure sort du bouton : la photo garde toute la largeur de sa colonne. */
+    width: calc(100% + 4px);
+    margin: -2px;
     padding: 0;
     overflow: hidden;
     border: 2px solid transparent;

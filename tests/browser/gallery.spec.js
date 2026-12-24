@@ -63,6 +63,25 @@ test('1 - à l’ouverture, seule la première miniature est marquée', async ({
   await expect(first).toHaveAccessibleName('Sneaker with its sole shown behind');
 });
 
+test('1 - à 1440 px, la photo de chaque miniature fait 88 px et s’aligne sur la grande image', async ({
+  page,
+}) => {
+  await openAt(page, 1440);
+  const buttons = thumbnailsOf(page);
+  await expect(buttons).toHaveCount(4);
+  const boxes = [];
+  for (let index = 0; index < 4; index += 1) {
+    const box = await buttons.nth(index).getByRole('img').boundingBox();
+    expect(Math.abs(box.width - 88)).toBeLessThanOrEqual(0.5);
+    expect(Math.abs(box.height - 88)).toBeLessThanOrEqual(0.5);
+    boxes.push(box);
+  }
+  const large = await largeImage(page).boundingBox();
+  expect(Math.abs(boxes[0].x - large.x)).toBeLessThanOrEqual(0.5);
+  const lastRight = boxes[3].x + boxes[3].width;
+  expect(Math.abs(lastRight - (large.x + large.width))).toBeLessThanOrEqual(0.5);
+});
+
 test('2 - un clic sur une miniature affiche son image et la marque', async ({ page }) => {
   await openAt(page, 1440);
   await expect(thumbnailsOf(page)).toHaveCount(4);

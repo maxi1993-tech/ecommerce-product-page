@@ -1,13 +1,13 @@
 ---
 id: TASK-6
 title: Retirer les maquettes du dépôt public
-status: Relecture
+status: À essayer
 assignee: []
 created_date: '2026-12-24T11:47:19Z'
-updated_date: '2026-12-24T12:19:55Z'
+updated_date: '2026-12-24T12:22:46Z'
 field_updated_at:
-  status: '2026-12-24T12:19:55.694Z'
-  content: '2026-12-24T12:19:55.594Z'
+  status: '2026-12-24T12:22:46.735Z'
+  content: '2026-12-24T12:22:46.631Z'
 labels:
   - simple
   - maintenance
@@ -43,6 +43,9 @@ workflow_history:
   - at: '2026-12-24T12:19:55Z'
     from: En cours
     status: Relecture
+  - at: '2026-12-24T12:22:46Z'
+    from: Relecture
+    status: À essayer
 ---
 
 ## Description
@@ -82,3 +85,7 @@ Fait : maquettes retirées de Git (copies identiques dans docs/brief/), renvois,
 
 Validée par Max le 2026-12-24.
 Empreinte : 4c990cfb794f2aa2c93edad2d4bdc15735d4dc9fd0982f3f4ba737f8b0d2835b
+
+## Relecture
+
+- confirmé · version 15fe7bd1abb812a0788b041175fdc391be3a534e · auteur Sonnet 5.6 · relecteur Opus 5.6

@@ -1,13 +1,13 @@
 ---
 id: TASK-1
 title: Voir la fiche produit sur téléphone et ordinateur
-status: Relecture
+status: En cours
 assignee: []
 created_date: '2026-12-23T19:00:46Z'
-updated_date: '2026-12-24T14:05:14Z'
+updated_date: '2026-12-24T14:12:46Z'
 field_updated_at:
-  status: '2026-12-24T14:05:14.245Z'
-  content: '2026-12-24T14:05:14.189Z'
+  status: '2026-12-24T14:12:46.667Z'
+  content: '2026-12-24T14:12:46.667Z'
 labels:
   - simple
   - html
@@ -44,6 +44,9 @@ workflow_history:
   - at: '2026-12-24T14:05:14Z'
     from: En cours
     status: Relecture
+  - at: '2026-12-24T14:12:46Z'
+    from: Relecture
+    status: En cours
 ---
 
 ## Description
@@ -90,9 +93,11 @@ Changer d’image, galerie en grand, quantité et panier qui réagissent. Les fl
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-Fait : page, menu dialog, police, 13 tests ; check vert ; page regardée à 320, 375, 800, 1440 px et texte par défaut à 32 px.
-Reste : relecture ; miniature active (bordure orange) laissée à TASK-2 ; essai par Max.
-Piège : height="1000" sur la grande image exige height: auto en CSS ; aucun test ne le voit.
+Fait : page, menu dialog, police, 13 tests ; check vert. Relecture 1 par Opus : refusée, un défaut.
+À corriger : à 800 px, texte seul à 200 % (moteur de Safari), l’en-tête dépasse de 185 px, « Cart » est coupé, l’avatar sort et le logo tombe à 0 px. À 1000 px, le logo disparaît sans dépassement. Rejouer dans Chromium : html { font-size: 200% }. Cause : .header en nowrap dès 50em, seul le logo rétrécit. Piste essayée : flex-wrap: wrap sur .header et flex-shrink: 0 sur .logo.
+Tests à ajouter (fichier scellé, passer par card.js unseal avec la raison) : à 800 et 1000 px, texte à 200 %, rien ne dépasse et le logo garde sa largeur ; grande image carrée à 1440 px et 5/4 à 375 px, car sans height: auto elle fait 1000 px de haut et les 21 tests restent verts.
+Zoom à 800 px : aucun défaut, de 50 à 400 %.
+Reste : correction, nouvelle relecture, essai par Max ; miniature active laissée à TASK-2.
 <!-- SECTION:NOTES:END -->
 
 ## Validation
@@ -103,3 +108,7 @@ Empreinte : fae9be1f4569b85e7e4c63eec222e0d15b306c1fdb14e47f687feae9051e78c6
 ## Tests scellés
 
 - tests/browser/product-page.spec.js : 9abc599ae28cdbde2cdd04b15c00e11115ac1aded6fe2756a5c00a96e2de5c77
+
+## Relecture
+
+- refusé · version 157999ff5814ff4eb474157d05638c29b240df04 · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6

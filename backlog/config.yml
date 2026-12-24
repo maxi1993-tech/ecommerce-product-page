@@ -1,0 +1,18 @@
+project_name: "ecommerce-product-page"
+backlog_data_version: "v2.0.2"
+default_status: "À faire"
+statuses: ["À faire", "En cours", "Relecture", "À essayer", "Terminé"]
+labels: ["simple", "sensible", "maintenance", "bug", "calcul", "html", "css"]
+date_format: "yyyy-mm-dd"
+max_column_width: 20
+auto_open_browser: true
+default_port: 6420
+browser_hostname: "127.0.0.1"
+remote_operations: false
+auto_commit: false
+filesystem_only: false
+bypass_git_hooks: false
+auto_assign_document_ids: true
+check_active_branches: true
+active_branch_days: 0
+task_prefix: "task"

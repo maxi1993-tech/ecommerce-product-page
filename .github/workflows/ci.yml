@@ -1,6 +1,6 @@
 # Tests on every pull request to main; tests then GitHub Pages deployment on every push to main.
-# The factory engine reads the job names `test` and `deploy` and the step
-# "Navigateurs et accessibilité (Playwright, axe)": keep them unchanged.
+# The rule on `main` requires the job `test`: keep the names `test` and `deploy` unchanged.
+# The tests run without any key: this job can only read the code.
 name: ci
 
 on:
@@ -20,7 +20,14 @@ jobs:
       - name: Récupérer le code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
+      - name: Chercher les secrets (Gitleaks, version officielle vérifiée)
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/gitleaks.tar.gz" https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git . --no-banner --redact
       - name: Installer pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
@@ -34,8 +41,8 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Installer Chromium
         run: pnpm exec playwright install --with-deps chromium
-      - name: Navigateurs et accessibilité (Playwright, axe)
-        run: pnpm test
+      - name: Contrôler (mise en forme, HTML, CSS, JavaScript, tests, accessibilité, vitesse)
+        run: pnpm check
 
   deploy:
     if: github.event_name == 'push'

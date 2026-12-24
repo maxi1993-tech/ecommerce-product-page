@@ -1,13 +1,29 @@
 ---
-name: 2026-12-19-vanilla-stack
-description: HTML, CSS et JavaScript natifs, sans framework ni construction
-type: decision
+title: "HTML, CSS et JavaScript natifs, sans construction"
+date: "2026-12-19"
 status: active
-tags: [stack]
+type: decision
+tags: [html, css, javascript, architecture]
 ---
 
-# Pile native sans construction
+# HTML, CSS et JavaScript natifs, sans construction
 
-Proposé au cadrage le 19 décembre 2026, validé par Max avec le périmètre. Une seule page, un seul état (image affichée, quantité, panier) : le natif suffit. Les fenêtres (menu mobile, lightbox) partent de `dialog`, qui gère focus, Échap et fond inerte.
+## Contexte
 
-Écartés : React ou Vue (coût de construction sans besoin), bibliothèque de galerie (le natif couvre le défi). Limite : si un deuxième produit ou une vraie commande arrivent, réévaluer.
+Une seule page, un seul état : image affichée, quantité, panier. Proposé au cadrage le 19 décembre 2026, validé par Max avec le périmètre.
+
+## Solutions envisagées
+
+Écartés : React ou Vue (coût de construction sans besoin), une bibliothèque de galerie (le natif couvre le défi).
+
+## Décision
+
+HTML, CSS et JavaScript natifs, sans framework ni étape de construction. Les fenêtres (menu mobile, galerie en grand) partent de `dialog`.
+
+## Raisons
+
+Le natif suffit. `dialog` gère le focus, Échap et le fond inerte.
+
+## Conséquences
+
+Si un deuxième produit ou une vraie commande arrivent, réévaluer.

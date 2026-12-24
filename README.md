@@ -23,17 +23,17 @@ pnpm start
 
 Puis ouvrir http://127.0.0.1:4173/index.html. `Ctrl+C` arrête le serveur.
 
-## Tester
+## Vérifier
 
 ```sh
-pnpm test
+pnpm check
 ```
 
-Les tests Playwright démarrent eux-mêmes le serveur local et vérifient la page dans Chromium. Le contrôle d'accessibilité axe arrive avec les tests de la carte C-001.
+Une seule commande vérifie tout : mise en forme, HTML, CSS, JavaScript, tests dans le navigateur, accessibilité, clavier, débordement et vitesse. Les tests démarrent eux-mêmes le serveur local. `pnpm test` lance seulement les tests, `pnpm check:a11y` seulement l'accessibilité, `pnpm format` remet en forme.
 
 ## Publier
 
-Chaque fusion sur `main` relance les tests puis publie `src/` sur GitHub Pages (workflow `ci.yml`, job `deploy`). Aucune publication manuelle.
+Chaque fusion sur `main` relance les contrôles puis publie `src/` sur GitHub Pages (workflow `ci.yml`, job `deploy`). Aucune publication manuelle.
 
 ## Réglages GitHub nécessaires
 

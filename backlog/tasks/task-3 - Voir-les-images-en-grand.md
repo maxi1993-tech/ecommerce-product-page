@@ -1,14 +1,14 @@
 ---
 id: TASK-3
 title: Voir les images en grand
-status: En cours
+status: Relecture
 assignee: []
 created_date: '2026-12-23T19:00:46Z'
-updated_date: '2026-12-26T13:33:10Z'
+updated_date: '2026-12-26T13:45:23Z'
 field_updated_at:
-  status: '2026-12-26T13:33:10.731Z'
+  status: '2026-12-26T13:45:23.714Z'
   labels: '2026-12-26T12:34:08.842Z'
-  content: '2026-12-26T13:33:10.731Z'
+  content: '2026-12-26T13:45:23.715Z'
 labels:
   - simple
   - html
@@ -68,6 +68,9 @@ workflow_history:
   - at: '2026-12-26T13:33:10Z'
     from: Relecture
     status: En cours
+  - at: '2026-12-26T13:45:23Z'
+    from: En cours
+    status: Relecture
 ---
 
 ## Description
@@ -184,6 +187,10 @@ Relecture de ba2ad65 refusée. Le second clic d’un double-clic est ignoré seu
 - fermer dans le vide, 1440 × 900, en (464, 717) : il touche une miniature de la page, image 3 au lieu de 1 ;
 - fermer dans le vide, en (522, 878) : il suit le lien du pied de page.
 Reste : des tests pour ces cas (critères 16 et 17), puis le code. Piste essayée par le relecteur, bonne dans les trois moteurs : après une ouverture ou une fermeture dans le vide, ignorer la suite du même double-clic où qu’elle tombe, par un écouteur `click` en phase de capture sur `document`, remis à zéro dès que `detail` vaut 0 ou 1. Les clics rapides sur les flèches comptent toujours.
+
+Reprise après le refus de ba2ad65, faite : après une ouverture ou une fermeture dans le vide, un écouteur en capture sur document arrête la suite du même double-clic (event.detail > 1), lien compris ; il remplace les deux anciennes gardes (src/gallery.js). check vert, page regardée à 375, 800 et 1440 px. Code écrit par claude-sonnet-5-6.
+Firefox et WebKit : 117 tests verts sur 118. Rouge dans Firefox : « 16 - … une miniature … », à sa précondition « partie commune » (30 fois sur 30). Le clic automatique d’ouverture y fait défiler la page de 101 px avant la mesure. Essayé à la souris dans Firefox, mêmes 1366 × 650 : double-clic image 1, clic simple image 2. Test non modifié, à juger.
+Reste : relecture indépendante, puis essai par Max. Pas vérifié sur un vrai Mac ou iPhone. Piège : un clic de plus au même endroit, dans le délai du double-clic, compte comme sa suite et est ignoré.
 <!-- SECTION:NOTES:END -->
 
 ## Validation
@@ -191,20 +198,21 @@ Reste : des tests pour ces cas (critères 16 et 17), puis le code. Piste essayé
 Validée par Max le 2026-12-26.
 Empreinte : eb584dbf4fa34190835145d0c648a4c8eb2da00af97f0cac608c2b84da7e162b
 
-## Tests corrigés
-
-- 2026-12-26 · tests/browser/lightbox.spec.js, tests/browser/gallery.spec.js · Aucun test ne mesurait la croix : justify-items: start, margin-bottom: 0 ou un bouton de 550 px restaient verts. Ajouter la mesure du bouton, du bord droit du dessin, de l'écart de 24 px et du clic dans le vide.
-- 2026-12-26 · tests/browser/lightbox.spec.js, tests/browser/gallery.spec.js · Max a demandé à l’essai qu’un clic à côté ferme la galerie (critère 15). Le test « 8 - la croix… » vérifiait le contraire : qu’un clic dans le vide au-dessus de l’image la laisse ouverte. Retirer ce clic et sa vérification, garder les mesures, ajouter le test 15.
-- 2026-12-26 · tests/browser/lightbox.spec.js, tests/browser/gallery.spec.js · Ajouter les tests des critères 16 à 19 (doubles-clics, vide entre l’image et les miniatures), demandés par Max après son essai. Aucun test existant ne change.
-
-## Tests scellés
-
-- tests/browser/lightbox.spec.js : 07297b42b794578bd3db044d4d991e7d9abdc06d59b3a4818b187c542e74680f
-- tests/browser/gallery.spec.js : d95acafb0c8108742578f8468b6927a1ee9d28287cffcfa4770d3c286c51cb38
-
 ## Relecture
 
 - refusé · version 5028ee6e4171d6117521c9d9944280f9f8ed3db8 · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
 - confirmé · version b0206d8d945c0a7e2c97e838aff99f8dae806c84 · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
 - confirmé · version cc34d013b700c24e06b99c39515cff1efbb4916f · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
 - refusé · version ba2ad65568dea29c3ce9363f367d78b24884c2dc · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
+
+## Tests corrigés
+
+- 2026-12-26 · tests/browser/lightbox.spec.js, tests/browser/gallery.spec.js · Aucun test ne mesurait la croix : justify-items: start, margin-bottom: 0 ou un bouton de 550 px restaient verts. Ajouter la mesure du bouton, du bord droit du dessin, de l'écart de 24 px et du clic dans le vide.
+- 2026-12-26 · tests/browser/lightbox.spec.js, tests/browser/gallery.spec.js · Max a demandé à l’essai qu’un clic à côté ferme la galerie (critère 15). Le test « 8 - la croix… » vérifiait le contraire : qu’un clic dans le vide au-dessus de l’image la laisse ouverte. Retirer ce clic et sa vérification, garder les mesures, ajouter le test 15.
+- 2026-12-26 · tests/browser/lightbox.spec.js, tests/browser/gallery.spec.js · Ajouter les tests des critères 16 à 19 (doubles-clics, vide entre l’image et les miniatures), demandés par Max après son essai. Aucun test existant ne change.
+- 2026-12-26 · tests/browser/lightbox.spec.js, tests/browser/gallery.spec.js · Les tests 16 et 17 ne visaient que x = 300, où le second clic tombe sur la grande image ou dans le vide : ils laissaient passer un second clic qui agit sur une flèche, une miniature ou un lien. Des tests sont ajoutés pour ces cas, aucun test existant ne change.
+
+## Tests scellés
+
+- tests/browser/lightbox.spec.js : 62a1a6553f8ec638df3d2b16446d452c84e01cc544f00c1f8c66e18fc24564f3
+- tests/browser/gallery.spec.js : d95acafb0c8108742578f8468b6927a1ee9d28287cffcfa4770d3c286c51cb38

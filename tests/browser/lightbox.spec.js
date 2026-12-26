@@ -414,6 +414,110 @@ test('17 - un double-clic dans le vide ferme la galerie, qu’un clic simple rou
   await expect(gallery(page), 'un clic simple rouvre la galerie').toBeVisible();
 });
 
+// Vérifie qu'un clic au point donné toucherait bien l'élément voulu, et rien posé devant lui.
+async function expectOnTop(target, { x, y }) {
+  const touched = await target.evaluate(
+    (element, [left, top]) => element.contains(document.elementFromPoint(left, top)),
+    [x, y],
+  );
+  expect(touched, `le point ${x}, ${y} touche ${target}`).toBe(true);
+}
+
+// Le centre de la partie commune à deux éléments qui ne sont pas visibles en même temps.
+function sharedCenter(first, second) {
+  const left = Math.max(first.x, second.x);
+  const right = Math.min(first.x + first.width, second.x + second.width);
+  const top = Math.max(first.y, second.y);
+  const bottom = Math.min(first.y + first.height, second.y + second.height);
+  expect(Math.min(right - left, bottom - top), 'partie commune').toBeGreaterThan(10);
+  return { x: (left + right) / 2, y: (top + bottom) / 2 };
+}
+
+// Double-clique sur la grande image, là où l'élément donné de la galerie va apparaître : le second
+// clic ne doit pas agir sur lui. Ensuite, un clic simple au même point doit afficher son image.
+async function expectOnlyOpens(page, target, numberAfterClick) {
+  await openGallery(page);
+  const point = sharedCenter(await target.boundingBox(), await pageImage(page).boundingBox());
+  await expectOnTop(target, point);
+  await page.keyboard.press('Escape');
+  await expect(gallery(page)).toBeHidden();
+  await expectOnTop(enlargeButton(page), point);
+
+  await doubleClickAt(page, point);
+  await expect(gallery(page), 'la galerie reste ouverte après le second clic').toBeVisible();
+  await expectGalleryShows(page, 1);
+
+  await page.mouse.click(point.x, point.y);
+  await expectGalleryShows(page, numberAfterClick);
+}
+
+test('16 - un double-clic là où apparaît « Previous image » ouvre la galerie sans changer l’image', async ({
+  page,
+}) => {
+  await openAt(page, 1440);
+  const previous = gallery(page).getByRole('button', { name: 'Previous image' });
+  await expectOnlyOpens(page, previous, 4);
+});
+
+test('16 - un double-clic là où apparaît une miniature ouvre la galerie sans changer l’image', async ({
+  page,
+}) => {
+  // La fenêtre est basse : la rangée de miniatures de la galerie passe devant la grande image.
+  await openAt(page, 1366, 650);
+  await expectOnlyOpens(page, galleryThumbnails(page).nth(1), 2);
+});
+
+// Double-clique dans le vide de la galerie, devant l'élément donné de la page : le second clic ne
+// doit pas agir sur lui. Rend le point, pour y cliquer ensuite.
+async function expectOnlyCloses(page, target) {
+  const address = page.url();
+  await expect(enlargeButton(page)).toBeVisible();
+  const box = await target.boundingBox();
+  const point = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  await expectOnTop(target, point);
+  await openGallery(page);
+  await expectOnTop(gallery(page), point);
+  for (const part of [galleryImage(page), ...(await gallery(page).getByRole('button').all())]) {
+    await expectPointInside(part, point, false);
+  }
+
+  await doubleClickAt(page, point);
+  await expect(page, 'la page n’a pas changé d’adresse').toHaveURL(address);
+  await expect(gallery(page), 'la galerie reste fermée après le second clic').toBeHidden();
+  await page.mouse.move(0, 0);
+  await expectPicture(pageImage(page), 1);
+  await expectMarked(pageThumbnails(page), 1);
+  await expectOnTop(target, point);
+  return point;
+}
+
+test('17 - un double-clic dans le vide, devant une miniature de la page, ferme sans changer l’image', async ({
+  page,
+}) => {
+  await openAt(page, 1440);
+  const { x, y } = await expectOnlyCloses(page, pageThumbnails(page).nth(1));
+  await page.mouse.click(x, y);
+  await page.mouse.move(0, 0);
+  await expectPicture(pageImage(page), 2);
+  await expectMarked(pageThumbnails(page), 2);
+});
+
+test('17 - un double-clic dans le vide, devant un lien du pied de page, ferme sans suivre le lien', async ({
+  page,
+}) => {
+  // Une page vide remplace tout site extérieur : rien ne sort vers Internet.
+  await page.context().route(
+    (url) => url.hostname !== '127.0.0.1',
+    (route) => route.fulfill({ contentType: 'text/html', body: '' }),
+  );
+  await openAt(page, 1440);
+  const link = page.getByRole('contentinfo').getByRole('link', { name: 'Frontend Mentor' });
+  const { x, y } = await expectOnlyCloses(page, link);
+  expect(page.context().pages(), 'aucun autre onglet ne s’est ouvert').toHaveLength(1);
+  await page.mouse.click(x, y);
+  await expect(page, 'un clic simple suit encore le lien').toHaveURL(/frontendmentor\.io/);
+});
+
 test('18 - un clic entre l’image et la rangée de miniatures ferme la galerie', async ({ page }) => {
   await openAt(page, 1440);
   await openGallery(page);

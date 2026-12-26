@@ -1,0 +1,313 @@
+// Galerie en grand, sur ordinateur : ouverture, choix de l'image, fermeture, clavier et aspect.
+const { test, expect } = require('@playwright/test');
+const { AxeBuilder } = require('@axe-core/playwright');
+
+const ORANGE = 'rgb(255, 125, 26)';
+const WHITE = 'rgb(255, 255, 255)';
+const DARK = 'rgb(29, 32, 38)';
+const ALTS = [
+  'Beige and white low-top sneaker on an orange backdrop, its ridged white sole shown behind',
+  'Pair of sneakers on two pale stones behind a dry branch',
+  'Sneaker balanced on two stones over a curled orange sheet',
+  'Side view of the sneaker resting on stacked stones',
+];
+
+// Ouvre la page à la taille voulue.
+async function openAt(page, width, height = 900) {
+  await page.setViewportSize({ width, height });
+  await page.goto('/index.html');
+}
+
+// La galerie ouverte en grand.
+const gallery = (page) => page.getByRole('dialog', { name: 'Image gallery' });
+
+// Le bouton posé sur la grande image de la page.
+const enlargeButton = (page) => page.getByRole('button', { name: 'Enlarge image' });
+
+// La grande image : la première de la partie principale.
+const pageImage = (page) => page.getByRole('main').getByRole('img').first();
+
+// Les miniatures de la page.
+const pageThumbnails = (page) =>
+  page.getByRole('list', { name: 'Product thumbnails' }).getByRole('button');
+
+// Les miniatures de la galerie.
+const galleryThumbnails = (page) =>
+  gallery(page).getByRole('list', { name: 'Gallery thumbnails' }).getByRole('button');
+
+// La grande image de la galerie : l’image de la fenêtre qui n’est pas dans un bouton.
+const galleryImage = (page) => gallery(page).locator(':not(button) > img');
+
+// Ouvre la galerie par un clic sur la grande image.
+async function openGallery(page) {
+  await expect(enlargeButton(page)).toBeVisible();
+  await enlargeButton(page).click();
+  await expect(gallery(page)).toBeVisible();
+}
+
+// Vérifie que l'image donnée est celle du numéro voulu, chargée, avec son texte.
+async function expectPicture(image, number) {
+  await expect(image).toHaveAttribute('src', new RegExp(`image-product-${number}\\.jpg$`));
+  await expect(image).toHaveAttribute('alt', ALTS[number - 1]);
+  await expect(image).toHaveJSProperty('naturalWidth', 1000);
+}
+
+// Vérifie que la miniature du numéro voulu est la seule marquée.
+async function expectMarked(buttons, number) {
+  await expect(buttons).toHaveCount(4);
+  for (let index = 0; index < 4; index += 1) {
+    const button = buttons.nth(index);
+    if (index === number - 1) {
+      await expect(button).toHaveAttribute('aria-current', 'true');
+      await expect(button).toHaveCSS('border-top-color', ORANGE);
+      await expect(button.locator('img')).toHaveCSS('opacity', '0.25');
+    } else {
+      await expect(button).not.toHaveAttribute('aria-current');
+      await expect(button).not.toHaveCSS('border-top-color', ORANGE);
+      await expect(button.locator('img')).toHaveCSS('opacity', '1');
+    }
+  }
+}
+
+// Vérifie l'image et la miniature marquée dans la galerie, la souris écartée.
+async function expectGalleryShows(page, number) {
+  await page.mouse.move(0, 0);
+  await expectPicture(galleryImage(page), number);
+  await expectMarked(galleryThumbnails(page), number);
+}
+
+test('1 - un clic sur la grande image, au centre ou au coin, ouvre la galerie', async ({
+  page,
+}) => {
+  await openAt(page, 1440);
+  await expect(enlargeButton(page)).toBeVisible();
+  await expect(gallery(page)).toBeHidden();
+  const box = await pageImage(page).boundingBox();
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(gallery(page)).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(gallery(page)).toBeHidden();
+  await page.mouse.click(box.x + box.width - 20, box.y + box.height - 20);
+  await expect(gallery(page)).toBeVisible();
+});
+
+test('2 - la galerie s’ouvre sur l’image affichée par la page', async ({ page }) => {
+  await openAt(page, 1440);
+  await pageThumbnails(page).nth(2).click();
+  await openGallery(page);
+  await expectGalleryShows(page, 3);
+});
+
+test('3 - dans la galerie, les flèches tournent à partir de la miniature choisie', async ({
+  page,
+}) => {
+  await openAt(page, 1440);
+  await openGallery(page);
+  await galleryThumbnails(page).nth(2).click();
+  await expectGalleryShows(page, 3);
+  for (const [name, numbers] of [
+    ['Next image', [4, 1, 2]],
+    ['Previous image', [1, 4]],
+  ]) {
+    for (const number of numbers) {
+      await gallery(page).getByRole('button', { name }).click();
+      await expectGalleryShows(page, number);
+    }
+  }
+});
+
+test('4 - dans la galerie, un clic sur une miniature affiche son image', async ({ page }) => {
+  await openAt(page, 1440);
+  await openGallery(page);
+  for (const number of [2, 3, 4, 1]) {
+    await galleryThumbnails(page)
+      .nth(number - 1)
+      .click();
+    await expectGalleryShows(page, number);
+  }
+});
+
+test('5 - la croix ferme la galerie et la page garde l’image choisie', async ({ page }) => {
+  await openAt(page, 1440);
+  await openGallery(page);
+  await expectPicture(galleryImage(page), 1);
+  await gallery(page).getByRole('button', { name: 'Next image' }).click();
+  await gallery(page).getByRole('button', { name: 'Close' }).click();
+  await expect(gallery(page)).toBeHidden();
+  await expectPicture(pageImage(page), 2);
+  await expectMarked(pageThumbnails(page), 2);
+  await expect(enlargeButton(page)).toBeFocused();
+});
+
+test('6 - au clavier, Entrée et Espace ouvrent, Échap ferme et rend le focus', async ({ page }) => {
+  await openAt(page, 1440);
+  await expect(enlargeButton(page)).toHaveAttribute('aria-haspopup', 'dialog');
+  await enlargeButton(page).focus();
+  for (const key of ['Enter', 'Space']) {
+    await page.keyboard.press(key);
+    await expect(gallery(page)).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(gallery(page)).toBeHidden();
+    await expect(enlargeButton(page)).toBeFocused();
+  }
+});
+
+test('7 - le focus reste dans la galerie, dans l’ordre, avec un contour blanc', async ({
+  page,
+}) => {
+  await openAt(page, 1440);
+  await expect(enlargeButton(page)).toBeVisible();
+  await enlargeButton(page).focus();
+  await page.keyboard.press('Enter');
+  const thumbnails = galleryThumbnails(page);
+  const order = [
+    gallery(page).getByRole('button', { name: 'Close' }),
+    gallery(page).getByRole('button', { name: 'Previous image' }),
+    gallery(page).getByRole('button', { name: 'Next image' }),
+    ...[0, 1, 2, 3].map((index) => thumbnails.nth(index)),
+  ];
+  for (const [index, button] of order.entries()) {
+    if (index > 0) await page.keyboard.press('Tab');
+    await expect(button).toBeFocused();
+    await expect(button).toHaveCSS('outline-style', 'solid');
+    await expect(button).toHaveCSS('outline-width', '3px');
+    await expect(button).toHaveCSS('outline-color', WHITE);
+  }
+  for (let press = 0; press < 12; press += 1) {
+    await page.keyboard.press('Tab');
+    // Après le dernier bouton, le navigateur passe par sa propre barre : le focus est alors sur body.
+    const behind = await page.evaluate(
+      () => !document.activeElement.closest('dialog') && document.activeElement !== document.body,
+    );
+    expect(behind, `appui ${press + 1} : focus sur la page derrière`).toBe(false);
+  }
+});
+
+// Vérifie qu'une mesure est à 1 px près de la valeur voulue.
+function expectNear(value, wanted, name) {
+  expect(Math.abs(value - wanted), `${name} : ${value} au lieu de ${wanted}`).toBeLessThanOrEqual(
+    1,
+  );
+}
+
+test('8 - à 1440 × 900, la galerie a les mesures de la maquette', async ({ page }) => {
+  await openAt(page, 1440);
+  await openGallery(page);
+  const image = await galleryImage(page).boundingBox();
+  expectNear(image.width, 550, 'largeur de l’image');
+  expectNear(image.height, 550, 'hauteur de l’image');
+  expectNear(image.x + image.width / 2, 720, 'centre de l’image');
+  for (const [name, edge] of [
+    ['Previous image', image.x],
+    ['Next image', image.x + image.width],
+  ]) {
+    const box = await gallery(page).getByRole('button', { name }).boundingBox();
+    expectNear(box.width, 56, `largeur de ${name}`);
+    expectNear(box.height, 56, `hauteur de ${name}`);
+    expectNear(box.x + box.width / 2, edge, `centre de ${name}`);
+    expectNear(box.y + box.height / 2, image.y + image.height / 2, `mi-hauteur de ${name}`);
+  }
+  for (const button of await galleryThumbnails(page).all()) {
+    const box = await button.locator('img').boundingBox();
+    expectNear(box.width, 88, 'largeur de miniature');
+    expectNear(box.height, 88, 'hauteur de miniature');
+    expectNear(box.y, image.y + image.height + 40, 'haut de miniature');
+  }
+  const backdrop = await gallery(page).evaluate(
+    (dialog) => getComputedStyle(dialog, '::backdrop').backgroundColor,
+  );
+  expect(backdrop).toBe('rgba(0, 0, 0, 0.75)');
+});
+
+test('9 - dans une fenêtre basse, toute la galerie reste visible', async ({ page }) => {
+  for (const [width, height] of [
+    [800, 500],
+    [1440, 600],
+  ]) {
+    await openAt(page, width, height);
+    await openGallery(page);
+    const parts = [
+      galleryImage(page),
+      ...['Close', 'Previous image', 'Next image'].map((name) =>
+        gallery(page).getByRole('button', { name }),
+      ),
+      ...(await galleryThumbnails(page).all()),
+    ];
+    expect(parts).toHaveLength(8);
+    for (const part of parts) await expect(part).toBeInViewport({ ratio: 1 });
+    const image = await galleryImage(page).boundingBox();
+    expectNear(image.height, image.width, 'image carrée');
+    const scroll = await gallery(page).evaluate((dialog) => [
+      dialog.scrollHeight - dialog.clientHeight,
+      dialog.scrollWidth - dialog.clientWidth,
+    ]);
+    expect(scroll).toEqual([0, 0]);
+  }
+});
+
+test('10 - sous 800 px, la grande image n’ouvre rien', async ({ page }) => {
+  await openAt(page, 800);
+  await expect(enlargeButton(page)).toBeVisible();
+  for (const width of [799, 375, 320]) {
+    await openAt(page, width);
+    await expect(enlargeButton(page)).toHaveCount(0);
+    const box = await pageImage(page).boundingBox();
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await expect(gallery(page)).toBeHidden();
+  }
+});
+
+test('11 - la galerie se ferme quand la fenêtre devient étroite', async ({ page }) => {
+  await openAt(page, 1440);
+  await pageThumbnails(page).nth(2).click();
+  await openGallery(page);
+  await page.setViewportSize({ width: 375, height: 900 });
+  await expect(gallery(page)).toBeHidden();
+  await expectPicture(pageImage(page), 3);
+});
+
+test('12 - la galerie annonce chaque changement dans une zone invisible', async ({ page }) => {
+  await openAt(page, 1440);
+  await openGallery(page);
+  const status = gallery(page).getByRole('status');
+  await galleryThumbnails(page).nth(1).click();
+  await expect(status).toHaveText('Image 2 of 4');
+  const box = await status.boundingBox();
+  expect(box.width).toBeLessThanOrEqual(1);
+  expect(box.height).toBeLessThanOrEqual(1);
+  await gallery(page).getByRole('button', { name: 'Next image' }).click();
+  await expect(status).toHaveText('Image 3 of 4');
+  await gallery(page).getByRole('button', { name: 'Previous image' }).click();
+  await expect(status).toHaveText('Image 2 of 4');
+  await galleryThumbnails(page).nth(3).click();
+  await expect(status).toHaveText('Image 4 of 4');
+});
+
+test('13 - galerie ouverte, axe ne trouve aucune faute', { tag: '@a11y' }, async ({ page }) => {
+  await openAt(page, 1440);
+  await openGallery(page);
+  const { violations, passes } = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+    .analyze();
+  expect(passes.length).toBeGreaterThan(0);
+  expect(violations.map((v) => `${v.id} : ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
+});
+
+test('14 - les dessins de la galerie deviennent orange au survol', async ({ page }) => {
+  await openAt(page, 1440);
+  await openGallery(page);
+  for (const [name, property, color, side, size] of [
+    ['Close', 'fill', WHITE, 'width', 20],
+    ['Previous image', 'stroke', DARK, 'height', 16],
+    ['Next image', 'stroke', DARK, 'height', 16],
+  ]) {
+    const button = gallery(page).getByRole('button', { name });
+    const path = button.locator('svg path');
+    await page.mouse.move(0, 0);
+    await expect(path).toHaveCSS(property, color);
+    const drawing = await button.locator('svg').boundingBox();
+    expectNear(drawing[side], size, `dessin de ${name}`);
+    await button.hover();
+    await expect(path).toHaveCSS(property, ORANGE);
+  }
+});

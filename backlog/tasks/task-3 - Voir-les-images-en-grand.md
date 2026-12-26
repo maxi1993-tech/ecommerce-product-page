@@ -1,40 +1,124 @@
 ---
 id: TASK-3
 title: Voir les images en grand
-status: À faire
+status: Relecture
 assignee: []
 created_date: '2026-12-23T19:00:46Z'
-updated_date: '2026-12-24T15:47:46Z'
+updated_date: '2026-12-26T12:45:29Z'
 field_updated_at:
-  content: '2026-12-24T15:47:46.184Z'
+  status: '2026-12-26T12:45:29.278Z'
+  labels: '2026-12-26T12:34:08.842Z'
+  content: '2026-12-26T12:45:29.278Z'
 labels:
   - simple
+  - html
+  - css
 dependencies:
   - TASK-2
+references:
+  - src/gallery.js
+  - src/menu.js
+documentation:
+  - docs/brief/desktop-design-lightbox.jpg
+  - docs/brief/active-states-lightbox.jpg
+modified_files:
+  - src/index.html
+  - src/style.css
+  - src/gallery.js
+  - tests/browser/lightbox.spec.js
+  - tests/browser/gallery.spec.js
 ordinal: 3000
 workflow_history:
   - at: '2026-12-23T19:00:46Z'
     status: À faire
+  - at: '2026-12-26T12:41:52Z'
+    from: À faire
+    status: En cours
+  - at: '2026-12-26T12:45:29Z'
+    from: En cours
+    status: Relecture
+    checked: {ac: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]}
 ---
 
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
 ### Résultat attendu
-Un clic sur la grande image ouvre la galerie en grand, où flèches et miniatures changent l’image. La croix et Échap la ferment.
+Sur ordinateur (dès 800 px), un clic sur la grande image ouvre la galerie en grand sur l’image affichée. Flèches et miniatures y changent l’image. La croix et Échap la ferment.
+
+Comportement :
+- La galerie est un `dialog` ouvert avec `showModal()`, nommé « Image gallery ». Il gère seul Échap, le fond inerte et le retour du focus, comme dans `src/menu.js`.
+- Ordre dans la galerie : croix « Close », « Previous image », « Next image », puis la liste « Gallery thumbnails » de quatre boutons.
+- L’ouverture se fait par un bouton transparent « Enlarge image », avec `aria-haspopup="dialog"`. Il est posé sur la grande image et la couvre en entier, placé dans `.viewer`, donc avant les miniatures. L’image reste en dehors du bouton, pour que son texte soit toujours lu. Sous 800 px, il est en `display: none`.
+- `shown` et `showPicture`, dans `src/gallery.js`, restent le seul endroit qui garde l’image affichée. `showPicture` met à jour la page et la galerie ensemble : image, texte, miniature marquée, annonce.
+- La galerie a sa propre zone `role="status"` : celle de la page se tait quand la galerie est ouverte.
+- Attention : `.thumbnails button` trouvera huit boutons au lieu de quatre. La liste des images se lit sur les miniatures de la page seulement.
+- Si la fenêtre passe sous 800 px, la galerie se ferme, comme le menu avec `closeWhenWide`.
+
+Aspect, mesuré sur la maquette à 1440 × 900 :
+- Fond : `var(--overlay)`. La galerie est transparente et centrée.
+- Image : carré de 550 px, coins de 1rem. Elle rétrécit si la fenêtre est basse, pour que tout reste visible.
+- Croix : environ 20 px, blanche, alignée à droite sur l’image, 24 px au-dessus.
+- Flèches : rond blanc de 56 px, centré sur le bord de l’image, dessin de 16 px de haut.
+- Miniatures : 88 px, écart de 31 px, 40 px sous l’image, avec les mêmes états que sur la page.
+- Survol : le dessin de la croix et des flèches devient orange. Pour cela, écrire ces SVG dans la page avec `currentColor` : la couleur d’un fichier SVG mis dans `img` ne se change pas.
+- Focus : contour blanc dans la galerie, car le contour sombre de la page ne se voit pas sur ce fond.
+
+À lire en plus, seulement ces parties : dans `src/index.html`, le bloc `.gallery` et les boutons du menu ; dans `src/style.css`, `:root`, `.visually-hidden`, `.icon-button`, `.menu::backdrop`, `button:focus-visible`, `.viewer`, `.large-image`, `.arrow` et `.thumbnails` ; dans `tests/browser/gallery.spec.js`, le début jusqu’à `expectMarked`, et le test 4.
+
+Test existant à adapter : dans `tests/browser/gallery.spec.js`, le test 4 attend la première miniature juste après « Cart ». Le nouveau bouton vient s’intercaler. Changer seulement son point de départ : mettre le focus sur la première miniature, faire Maj+Tab, puis garder la suite telle quelle. Il doit rester vert avant et après le code, sous le même titre.
+
+### Hors périmètre
+- Galerie sur téléphone : Max a choisi non le 26 décembre 2026. Sous 800 px, rien ne change.
+- Fermeture par un clic à côté de l’image, touches fléchées du clavier, zoom, glissement du doigt, animation, blocage du défilement de la page derrière.
+- Quantité et panier (TASK-4 et TASK-5).
+- Les flèches de la page restent cachées sur ordinateur. Les autres tests existants restent verts sans être modifiés.
 
 ### Recette d’essai
-Ouvrir la galerie, parcourir les images et la fermer, à la souris puis au clavier.
+Avant : lancer pnpm start, puis ouvrir http://127.0.0.1:4173/index.html sur l’ordinateur, en grande fenêtre.
+1. Cliquer sur la troisième miniature, puis sur la grande image : la galerie s’ouvre sur l’image 3, sur fond sombre (critères 1 et 2).
+2. Cliquer sur la flèche droite deux fois : on voit l’image 4, puis la 1. Cliquer sur la flèche gauche : on revient à la 4 (critère 3).
+3. Cliquer sur la deuxième miniature de la galerie : l’image 2 s’affiche, sa miniature a la bordure orange (critère 4).
+4. Passer la souris sur la croix, puis sur une flèche : le dessin devient orange (critère 14).
+5. Cliquer sur la croix : la galerie se ferme et la page montre l’image 2 (critère 5).
+6. Au clavier : Tab jusqu’à la grande image, Entrée, Tab jusqu’à une flèche, Entrée, puis Échap. L’image change, puis la galerie se ferme (critères 6 et 7).
+7. Rouvrir la galerie et comparer avec docs/brief/desktop-design-lightbox.jpg (critère 8).
+8. Réduire la fenêtre à la largeur d’un téléphone : la galerie se ferme, et cliquer sur l’image ne fait rien (critères 10 et 11).
 <!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [x] #1 À 1440 px, un clic au centre de la grande image, puis après fermeture un clic à 20 px de son coin bas droit, ouvrent chacun une fenêtre nommée « Image gallery » ; elle est fermée au chargement
+- [x] #2 À 1440 px, après un clic sur la miniature 3 de la page, la galerie s’ouvre sur l’image 3 avec son texte, et seule sa troisième miniature est marquée : aria-current="true", bordure orange, image à 25 % d’opacité
+- [x] #3 Dans la galerie, après un clic sur sa miniature 3, trois appuis sur « Next image » affichent 4, 1 puis 2, et deux appuis sur « Previous image » affichent 1 puis 4 ; à chaque fois le texte de l’image et la miniature marquée suivent
+- [x] #4 Dans la galerie, un clic sur ses miniatures 2, 3, 4 puis 1 affiche à chaque fois l’image du même numéro avec son texte, et seule la miniature cliquée est marquée
+- [x] #5 Un clic sur « Close » ferme la galerie ouverte sur l’image 1 et passée à l’image 2 : la page montre l’image 2 avec son texte, seule sa deuxième miniature est marquée, et le focus est sur « Enlarge image »
+- [x] #6 Au clavier, Entrée puis, après fermeture, Espace sur « Enlarge image » ouvrent la galerie ; Échap la ferme à chaque fois et rend le focus à « Enlarge image »
+- [x] #7 Galerie ouverte, le focus est sur « Close », puis Tab atteint « Previous image », « Next image » et les quatre miniatures dans l’ordre, chacun avec un contour blanc de 3 px ; douze appuis sur Tab n’atteignent jamais un élément de la page derrière
+- [x] #8 À 1440 × 900, à 1 px près : image de 550 px de côté centrée en largeur, ronds de 56 px centrés sur ses bords gauche et droit à mi-hauteur, miniatures de 88 px placées 40 px sous l’image, fond noir à 75 %
+- [x] #9 À 800 × 500 et à 1440 × 600, la croix, les deux flèches, l’image entière et les quatre miniatures sont visibles en entier dans la fenêtre, sans défilement, et l’image reste carrée
+- [x] #10 À 800 px, « Enlarge image » est présent ; à 799, 375 et 320 px, il est absent et un clic au centre de la grande image n’ouvre rien
+- [x] #11 Galerie ouverte à 1440 px sur l’image 3, passer la fenêtre à 375 px la ferme, et la page montre toujours l’image 3
+- [x] #12 Dans la galerie, une zone role="status" invisible dit « Image 2 of 4 » après passage à l’image 2, avec le bon numéro à chaque changement
+- [x] #13 Galerie ouverte à 1440 px, axe ne trouve aucune faute WCAG A et AA
+- [x] #14 Dans la galerie, le dessin de « Close » est blanc et celui des flèches rgb(29, 32, 38) ; au survol, chacun passe à l’orange rgb(255, 125, 26)
+<!-- AC:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-À prévoir en préparant la carte :
-- À trancher avec Max : la galerie s’ouvre-t-elle aussi sur téléphone ? La spec recommande non.
-- Dépend du code de TASK-2 : un seul endroit garde l’image affichée, pour la page et la galerie.
-- Maquette docs/brief/desktop-design-lightbox.jpg : ronds des flèches plus grands que sur téléphone, à cheval sur le bord de l’image, croix blanche.
-- Le test 6 de TASK-1 cherche la première image de la page et les quatre miniatures : il doit rester vert.
-
-- Vu à la relecture de TASK-2 : aucun test ne couvre miniature puis flèche. Ajouter : miniature 3, puis flèche droite, donne l’image 4.
+Préparée le 2026-12-26. Mesures prises sur la maquette. Repris de la relecture de TASK-2 : le cas « miniature 3 puis flèche droite » est dans le critère 3.
+Fait : galerie en grand et tests, check vert, page regardée à 375, 800 et 1440 px (Chromium). Code écrit par claude-sonnet-5-6.
+Reste : relecture indépendante, puis essai par Max. Safari et Firefox pas essayés.
+Piège : la fenêtre a un retrait en haut et en bas, sinon la bordure marquée dépasse de 2 px.
 <!-- SECTION:NOTES:END -->
+
+## Validation
+
+Validée par Max le 2026-12-26.
+Empreinte : e914659ade35394c2723dbb2120f07243ee110183aed3af5fa3dfc101fa18ab2
+
+## Tests scellés
+
+- tests/browser/lightbox.spec.js : da6857fa79534e676328f64918155bdd4f8f4fa4c8d1afff54d6903c11493bad
+- tests/browser/gallery.spec.js : d95acafb0c8108742578f8468b6927a1ee9d28287cffcfa4770d3c286c51cb38

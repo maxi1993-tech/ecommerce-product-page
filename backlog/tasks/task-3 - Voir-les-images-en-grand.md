@@ -1,14 +1,14 @@
 ---
 id: TASK-3
 title: Voir les images en grand
-status: Relecture
+status: À essayer
 assignee: []
 created_date: '2026-12-23T19:00:46Z'
-updated_date: '2026-12-26T13:54:00Z'
+updated_date: '2026-12-26T14:05:59Z'
 field_updated_at:
-  status: '2026-12-26T13:54:00.806Z'
+  status: '2026-12-26T14:05:59.379Z'
   labels: '2026-12-26T12:34:08.842Z'
-  content: '2026-12-26T13:54:00.807Z'
+  content: '2026-12-26T14:05:59.379Z'
 labels:
   - simple
   - html
@@ -77,6 +77,9 @@ workflow_history:
   - at: '2026-12-26T13:54:00Z'
     from: En cours
     status: Relecture
+  - at: '2026-12-26T14:05:59Z'
+    from: Relecture
+    status: À essayer
 ---
 
 ## Description
@@ -199,19 +202,15 @@ Firefox et WebKit : 117 tests verts sur 118. Rouge dans Firefox : « 16 - … un
 Reste : relecture indépendante, puis essai par Max. Pas vérifié sur un vrai Mac ou iPhone. Piège : un clic de plus au même endroit, dans le délai du double-clic, compte comme sa suite et est ignoré.
 
 Test 16 (miniature) réparé par l’auteur des tests, pas par l’auteur du code : 35 tests sur 35 verts dans Chromium, Firefox et WebKit (lightbox et gallery) ; les quatre tests ajoutés restent rouges sur le code de ba2ad65 dans les trois moteurs.
+
+Relecture de 3b7f904 confirmée : 59 tests sur 59 verts dans Chromium, Firefox et WebKit. Ce compte remplace « 117 sur 118 » plus haut.
+Pour TASK-4 : revoir le double-clic sur la croix quand la page a défilé ; « Add to cart » pourrait se trouver derrière.
 <!-- SECTION:NOTES:END -->
 
 ## Validation
 
 Validée par Max le 2026-12-26.
 Empreinte : eb584dbf4fa34190835145d0c648a4c8eb2da00af97f0cac608c2b84da7e162b
-
-## Relecture
-
-- refusé · version 5028ee6e4171d6117521c9d9944280f9f8ed3db8 · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
-- confirmé · version b0206d8d945c0a7e2c97e838aff99f8dae806c84 · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
-- confirmé · version cc34d013b700c24e06b99c39515cff1efbb4916f · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
-- refusé · version ba2ad65568dea29c3ce9363f367d78b24884c2dc · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
 
 ## Tests corrigés
 
@@ -225,3 +224,11 @@ Empreinte : eb584dbf4fa34190835145d0c648a4c8eb2da00af97f0cac608c2b84da7e162b
 
 - tests/browser/lightbox.spec.js : e16e6246a29fbd006670669dc00338a57447d85cddc69d0edab6fd718ee2f2fb
 - tests/browser/gallery.spec.js : d95acafb0c8108742578f8468b6927a1ee9d28287cffcfa4770d3c286c51cb38
+
+## Relecture
+
+- refusé · version 5028ee6e4171d6117521c9d9944280f9f8ed3db8 · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
+- confirmé · version b0206d8d945c0a7e2c97e838aff99f8dae806c84 · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
+- confirmé · version cc34d013b700c24e06b99c39515cff1efbb4916f · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
+- refusé · version ba2ad65568dea29c3ce9363f367d78b24884c2dc · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
+- confirmé · version 3b7f904e0a6fa18252f903b04fe163ae846f8442 · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6

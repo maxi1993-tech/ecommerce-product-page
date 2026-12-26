@@ -4,9 +4,9 @@ title: Voir et vider le panier
 status: À faire
 assignee: []
 created_date: '2026-12-23T19:00:46Z'
-updated_date: '2026-12-24T15:23:44Z'
+updated_date: '2026-12-26T19:41:14Z'
 field_updated_at:
-  content: '2026-12-24T15:23:44.033Z'
+  content: '2026-12-26T19:41:14.923Z'
 labels:
   - simple
 dependencies:
@@ -36,4 +36,6 @@ Ouvrir le panier, lire « $125.00 x 3 $375.00 », le vider et lire « Your cart 
 - Étiquette « calcul » et un fichier de test .test.js : la carte calcule un total.
 - Survol de l’icône du panier, plus foncée sur docs/brief/active-states-basket-filled.jpg : pas fait dans TASK-1.
 - Vérifier le volet à 320 px, avec le texte à 200 %, et la fermeture avec Échap.
+
+- Vu en préparant TASK-4, le 26 décembre 2026 : à 800 × 500 avec le texte à 200 %, page défilée, le bouton « Cart » se trouve derrière la croix de la galerie. Un double-clic sur la croix pourrait alors ouvrir le panier. À essayer.
 <!-- SECTION:NOTES:END -->

@@ -1,12 +1,12 @@
 ---
 id: TASK-3
 title: Voir les images en grand
-status: À essayer
+status: Terminé
 assignee: []
 created_date: '2026-12-23T19:00:46Z'
-updated_date: '2026-12-26T14:05:59Z'
+updated_date: '2026-12-26T14:18:18Z'
 field_updated_at:
-  status: '2026-12-26T14:05:59.379Z'
+  status: '2026-12-26T14:18:18.329Z'
   labels: '2026-12-26T12:34:08.842Z'
   content: '2026-12-26T14:05:59.379Z'
 labels:
@@ -80,6 +80,9 @@ workflow_history:
   - at: '2026-12-26T14:05:59Z'
     from: Relecture
     status: À essayer
+  - at: '2026-12-26T14:18:18Z'
+    from: À essayer
+    status: Terminé
 ---
 
 ## Description

@@ -1,14 +1,14 @@
 ---
 id: TASK-3
 title: Voir les images en grand
-status: Relecture
+status: À essayer
 assignee: []
 created_date: '2026-12-23T19:00:46Z'
-updated_date: '2026-12-26T13:06:12Z'
+updated_date: '2026-12-26T13:15:10Z'
 field_updated_at:
-  status: '2026-12-26T13:06:12.252Z'
+  status: '2026-12-26T13:15:10.095Z'
   labels: '2026-12-26T12:34:08.842Z'
-  content: '2026-12-26T13:06:12.174Z'
+  content: '2026-12-26T13:15:10.095Z'
 labels:
   - simple
   - html
@@ -55,6 +55,9 @@ workflow_history:
   - at: '2026-12-26T13:06:12Z'
     from: En cours
     status: Relecture
+  - at: '2026-12-26T13:15:10Z'
+    from: Relecture
+    status: À essayer
 ---
 
 ## Description
@@ -146,12 +149,12 @@ Essai dans Firefox et WebKit (le moteur de Safari) sur la version be93179 : 50 t
 Reprise pour le critère 15, faite : un clic dont la cible est le dialog lui-même ferme la galerie (src/gallery.js). check vert, 102 tests verts dans Firefox et WebKit, page regardée à 375, 800 et 1440 px. Code écrit par claude-sonnet-5-6.
 Reste : relecture indépendante, puis essai par Max. Pas vérifié sur un vrai Mac ou iPhone.
 Piège : Firefox et WebKit installés (1586, 2405) ne sont pas ceux de Playwright 1.65.2, il a fallu donner leur chemin (executablePath). Presser sur l'image et relâcher dans le vide ferme aussi la galerie.
+
+Relecture de cc34d01 confirmée : 51 tests verts dans chacun des trois moteurs (Chromium, Firefox, WebKit).
+Correction d’une note plus haut : presser sur l’image puis relâcher dans le vide ne ferme pas la galerie (Chromium, Firefox). Depuis une flèche, si.
+À trancher par Max : un double-clic sur la moitié gauche de la grande image ouvre puis referme aussitôt la galerie. Piste : ignorer le second clic.
+Hors carte : docs/spec.md, ligne 28, ne cite pas encore la fermeture par un clic à côté.
 <!-- SECTION:NOTES:END -->
-
-## Relecture
-
-- refusé · version 5028ee6e4171d6117521c9d9944280f9f8ed3db8 · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
-- confirmé · version b0206d8d945c0a7e2c97e838aff99f8dae806c84 · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
 
 ## Validation
 
@@ -167,3 +170,9 @@ Empreinte : aa43cd054978a45b8eede829b72513507bb893af3d5b2bfc835160cfda207a72
 
 - tests/browser/lightbox.spec.js : 5421fee9f29ff2e7afa24cd4050c412a125eaee7c27804fbf2d929078498196c
 - tests/browser/gallery.spec.js : d95acafb0c8108742578f8468b6927a1ee9d28287cffcfa4770d3c286c51cb38
+
+## Relecture
+
+- refusé · version 5028ee6e4171d6117521c9d9944280f9f8ed3db8 · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
+- confirmé · version b0206d8d945c0a7e2c97e838aff99f8dae806c84 · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
+- confirmé · version cc34d013b700c24e06b99c39515cff1efbb4916f · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6

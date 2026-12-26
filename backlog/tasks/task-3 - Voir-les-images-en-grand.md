@@ -4,11 +4,11 @@ title: Voir les images en grand
 status: Relecture
 assignee: []
 created_date: '2026-12-23T19:00:46Z'
-updated_date: '2026-12-26T13:45:23Z'
+updated_date: '2026-12-26T13:54:00Z'
 field_updated_at:
-  status: '2026-12-26T13:45:23.714Z'
+  status: '2026-12-26T13:54:00.806Z'
   labels: '2026-12-26T12:34:08.842Z'
-  content: '2026-12-26T13:45:23.715Z'
+  content: '2026-12-26T13:54:00.807Z'
 labels:
   - simple
   - html
@@ -69,6 +69,12 @@ workflow_history:
     from: Relecture
     status: En cours
   - at: '2026-12-26T13:45:23Z'
+    from: En cours
+    status: Relecture
+  - at: '2026-12-26T13:53:38Z'
+    from: Relecture
+    status: En cours
+  - at: '2026-12-26T13:54:00Z'
     from: En cours
     status: Relecture
 ---
@@ -191,6 +197,8 @@ Reste : des tests pour ces cas (critères 16 et 17), puis le code. Piste essayé
 Reprise après le refus de ba2ad65, faite : après une ouverture ou une fermeture dans le vide, un écouteur en capture sur document arrête la suite du même double-clic (event.detail > 1), lien compris ; il remplace les deux anciennes gardes (src/gallery.js). check vert, page regardée à 375, 800 et 1440 px. Code écrit par claude-sonnet-5-6.
 Firefox et WebKit : 117 tests verts sur 118. Rouge dans Firefox : « 16 - … une miniature … », à sa précondition « partie commune » (30 fois sur 30). Le clic automatique d’ouverture y fait défiler la page de 101 px avant la mesure. Essayé à la souris dans Firefox, mêmes 1366 × 650 : double-clic image 1, clic simple image 2. Test non modifié, à juger.
 Reste : relecture indépendante, puis essai par Max. Pas vérifié sur un vrai Mac ou iPhone. Piège : un clic de plus au même endroit, dans le délai du double-clic, compte comme sa suite et est ignoré.
+
+Test 16 (miniature) réparé par l’auteur des tests, pas par l’auteur du code : 35 tests sur 35 verts dans Chromium, Firefox et WebKit (lightbox et gallery) ; les quatre tests ajoutés restent rouges sur le code de ba2ad65 dans les trois moteurs.
 <!-- SECTION:NOTES:END -->
 
 ## Validation
@@ -211,8 +219,9 @@ Empreinte : eb584dbf4fa34190835145d0c648a4c8eb2da00af97f0cac608c2b84da7e162b
 - 2026-12-26 · tests/browser/lightbox.spec.js, tests/browser/gallery.spec.js · Max a demandé à l’essai qu’un clic à côté ferme la galerie (critère 15). Le test « 8 - la croix… » vérifiait le contraire : qu’un clic dans le vide au-dessus de l’image la laisse ouverte. Retirer ce clic et sa vérification, garder les mesures, ajouter le test 15.
 - 2026-12-26 · tests/browser/lightbox.spec.js, tests/browser/gallery.spec.js · Ajouter les tests des critères 16 à 19 (doubles-clics, vide entre l’image et les miniatures), demandés par Max après son essai. Aucun test existant ne change.
 - 2026-12-26 · tests/browser/lightbox.spec.js, tests/browser/gallery.spec.js · Les tests 16 et 17 ne visaient que x = 300, où le second clic tombe sur la grande image ou dans le vide : ils laissaient passer un second clic qui agit sur une flèche, une miniature ou un lien. Des tests sont ajoutés pour ces cas, aucun test existant ne change.
+- 2026-12-26 · tests/browser/lightbox.spec.js, tests/browser/gallery.spec.js · Deux défauts dans les tests ajoutés, pas dans la page. 16 (miniature) : le clic de Playwright fait défiler la page avant d’ouvrir (101 px dans Firefox), et l’image était mesurée après ; la mesurer avant et ouvrir par un clic de souris. 17 (lien) : dans WebKit, le clic simple tentait une vraie connexion malgré l’interception ; la bloquer. Aucune vérification n’est retirée.
 
 ## Tests scellés
 
-- tests/browser/lightbox.spec.js : 62a1a6553f8ec638df3d2b16446d452c84e01cc544f00c1f8c66e18fc24564f3
+- tests/browser/lightbox.spec.js : e16e6246a29fbd006670669dc00338a57447d85cddc69d0edab6fd718ee2f2fb
 - tests/browser/gallery.spec.js : d95acafb0c8108742578f8468b6927a1ee9d28287cffcfa4770d3c286c51cb38

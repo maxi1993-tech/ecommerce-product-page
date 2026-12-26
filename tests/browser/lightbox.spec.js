@@ -436,8 +436,13 @@ function sharedCenter(first, second) {
 // Double-clique sur la grande image, là où l'élément donné de la galerie va apparaître : le second
 // clic ne doit pas agir sur lui. Ensuite, un clic simple au même point doit afficher son image.
 async function expectOnlyOpens(page, target, numberAfterClick) {
-  await openGallery(page);
-  const point = sharedCenter(await target.boundingBox(), await pageImage(page).boundingBox());
+  await expect(enlargeButton(page)).toBeVisible();
+  // Un clic de souris, comme une main : celui de Playwright ferait d'abord défiler la page, car
+  // l'image dépasse un peu d'une fenêtre basse, et la mesure ne serait plus la bonne.
+  const image = await pageImage(page).boundingBox();
+  await page.mouse.click(image.x + image.width / 2, image.y + image.height / 2);
+  await expect(gallery(page)).toBeVisible();
+  const point = sharedCenter(await target.boundingBox(), image);
   await expectOnTop(target, point);
   await page.keyboard.press('Escape');
   await expect(gallery(page)).toBeHidden();
@@ -502,20 +507,26 @@ test('17 - un double-clic dans le vide, devant une miniature de la page, ferme s
   await expectMarked(pageThumbnails(page), 2);
 });
 
-test('17 - un double-clic dans le vide, devant un lien du pied de page, ferme sans suivre le lien', async ({
-  page,
-}) => {
-  // Une page vide remplace tout site extérieur : rien ne sort vers Internet.
-  await page.context().route(
-    (url) => url.hostname !== '127.0.0.1',
-    (route) => route.fulfill({ contentType: 'text/html', body: '' }),
-  );
-  await openAt(page, 1440);
-  const link = page.getByRole('contentinfo').getByRole('link', { name: 'Frontend Mentor' });
-  const { x, y } = await expectOnlyCloses(page, link);
-  expect(page.context().pages(), 'aucun autre onglet ne s’est ouvert').toHaveLength(1);
-  await page.mouse.click(x, y);
-  await expect(page, 'un clic simple suit encore le lien').toHaveURL(/frontendmentor\.io/);
+test.describe(() => {
+  // WebKit se connecte au site du lien avant que la page vide ne le remplace : ce relais, où rien
+  // n'écoute, arrête tout ce qui sortirait vers Internet.
+  test.use({ proxy: { server: 'http://127.0.0.1:9', bypass: '127.0.0.1' } });
+
+  test('17 - un double-clic dans le vide, devant un lien du pied de page, ferme sans suivre le lien', async ({
+    page,
+  }) => {
+    // Une page vide remplace tout site extérieur.
+    await page.context().route(
+      (url) => url.hostname !== '127.0.0.1',
+      (route) => route.fulfill({ contentType: 'text/html', body: '' }),
+    );
+    await openAt(page, 1440);
+    const link = page.getByRole('contentinfo').getByRole('link', { name: 'Frontend Mentor' });
+    const { x, y } = await expectOnlyCloses(page, link);
+    expect(page.context().pages(), 'aucun autre onglet ne s’est ouvert').toHaveLength(1);
+    await page.mouse.click(x, y);
+    await expect(page, 'un clic simple suit encore le lien').toHaveURL(/frontendmentor\.io/);
+  });
 });
 
 test('18 - un clic entre l’image et la rangée de miniatures ferme la galerie', async ({ page }) => {

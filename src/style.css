@@ -484,10 +484,9 @@ h1 {
   outline-color: var(--white);
 }
 
+/* Un petit bouton centré sur la croix : la marge le pousse au bord droit de l'image. */
 .lightbox-close {
-  align-self: center;
-  justify-items: end;
-  width: var(--size);
+  margin-left: calc(var(--size) - 1.25rem);
   margin-bottom: 1.125rem;
   color: var(--white);
 }

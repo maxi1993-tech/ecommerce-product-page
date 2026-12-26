@@ -219,6 +219,26 @@ test('8 - à 1440 × 900, la galerie a les mesures de la maquette', async ({ pag
   expect(backdrop).toBe('rgba(0, 0, 0, 0.75)');
 });
 
+test('8 - la croix est un petit bouton, au-dessus du bord droit de l’image', async ({ page }) => {
+  // La seconde taille est basse : l’image y est plus étroite que la rangée de miniatures.
+  for (const [width, height] of [
+    [1440, 900],
+    [800, 500],
+  ]) {
+    await openAt(page, width, height);
+    await openGallery(page);
+    const image = await galleryImage(page).boundingBox();
+    const close = gallery(page).getByRole('button', { name: 'Close' });
+    const button = await close.boundingBox();
+    const drawing = await close.locator('svg').boundingBox();
+    expectNear(button.width, 32, 'largeur du bouton « Close »');
+    expectNear(drawing.x + drawing.width, image.x + image.width, 'bord droit de la croix');
+    expectNear(image.y - (drawing.y + drawing.height), 24, 'écart entre la croix et l’image');
+    await page.mouse.click(image.x + 16, drawing.y + drawing.height / 2);
+    await expect(gallery(page)).toBeVisible();
+  }
+});
+
 test('9 - dans une fenêtre basse, toute la galerie reste visible', async ({ page }) => {
   for (const [width, height] of [
     [800, 500],

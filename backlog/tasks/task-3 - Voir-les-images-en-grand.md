@@ -1,14 +1,14 @@
 ---
 id: TASK-3
 title: Voir les images en grand
-status: En cours
+status: Relecture
 assignee: []
 created_date: '2026-12-23T19:00:46Z'
-updated_date: '2026-12-26T12:50:00Z'
+updated_date: '2026-12-26T12:51:32Z'
 field_updated_at:
-  status: '2026-12-26T12:50:00.039Z'
+  status: '2026-12-26T12:51:32.038Z'
   labels: '2026-12-26T12:34:08.842Z'
-  content: '2026-12-26T12:50:00.039Z'
+  content: '2026-12-26T12:51:31.964Z'
 labels:
   - simple
   - html
@@ -41,6 +41,9 @@ workflow_history:
   - at: '2026-12-26T12:50:00Z'
     from: Relecture
     status: En cours
+  - at: '2026-12-26T12:51:32Z'
+    from: En cours
+    status: Relecture
 ---
 
 ## Description
@@ -118,6 +121,10 @@ Piège : la fenêtre a un retrait en haut et en bas, sinon la bordure marquée d
 Relecture 1 refusée (version 5028ee6). À corriger :
 1. Le bouton « Close » fait 550 px de large (`.lightbox-close`, `width: var(--size)`) : un clic dans le vide au-dessus de l’image, à 510 px de la croix, ferme la galerie ; le survol y colore la croix ; le contour au clavier entoure un rectangle vide. Attendu : un bouton d’environ 32 px autour de la croix, dont le dessin garde sa place actuelle (bord droit sur celui de l’image, 24 px au-dessus).
 2. Aucun test ne mesure la croix : `justify-items: start` ou `margin-bottom: 0` restent verts. Rouvrir le test avec `card.js unseal`, puis ajouter un test qui mesure la largeur du bouton, le bord droit du dessin et l’écart de 24 px, et qui vérifie qu’un clic dans le vide au-dessus du coin gauche de l’image ne ferme rien. Ne pas affaiblir les autres tests.
+
+Reprise après refus, faite : bouton « Close » de 32 px centré sur la croix (marge dans src/style.css), test 8 sur sa place à 1440 × 900 et 800 × 500, check vert, page regardée à 375, 800 et 1440 px. Code écrit par claude-sonnet-5-6.
+Reste : nouvelle relecture indépendante, puis essai par Max. Safari et Firefox pas essayés.
+Piège : en fenêtre basse la galerie est plus large que l’image, ne pas aligner la croix avec align-self: flex-end.
 <!-- SECTION:NOTES:END -->
 
 ## Validation
@@ -125,11 +132,15 @@ Relecture 1 refusée (version 5028ee6). À corriger :
 Validée par Max le 2026-12-26.
 Empreinte : e914659ade35394c2723dbb2120f07243ee110183aed3af5fa3dfc101fa18ab2
 
-## Tests scellés
-
-- tests/browser/lightbox.spec.js : da6857fa79534e676328f64918155bdd4f8f4fa4c8d1afff54d6903c11493bad
-- tests/browser/gallery.spec.js : d95acafb0c8108742578f8468b6927a1ee9d28287cffcfa4770d3c286c51cb38
-
 ## Relecture
 
 - refusé · version 5028ee6e4171d6117521c9d9944280f9f8ed3db8 · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
+
+## Tests corrigés
+
+- 2026-12-26 · tests/browser/lightbox.spec.js, tests/browser/gallery.spec.js · Aucun test ne mesurait la croix : justify-items: start, margin-bottom: 0 ou un bouton de 550 px restaient verts. Ajouter la mesure du bouton, du bord droit du dessin, de l'écart de 24 px et du clic dans le vide.
+
+## Tests scellés
+
+- tests/browser/lightbox.spec.js : a397fdeb788354d8c7db78c42d65c05be5974431384d29be07d5f0d250623c1f
+- tests/browser/gallery.spec.js : d95acafb0c8108742578f8468b6927a1ee9d28287cffcfa4770d3c286c51cb38

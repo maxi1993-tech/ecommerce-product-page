@@ -1,6 +1,7 @@
-<!-- notes.js 4ea04eb2b1f7c97d1abdb9aa020732cbbcf4014465a3133d76075f24645e98c6 -->
+<!-- notes.js c09e101bc5740faab0fada6a3216b84133939677f6e5f346723da47e1324d266 -->
 # decisions
 
+- 2026-12-26 [Galerie en grand : ordinateur seul, et un double-clic vaut un clic](2026-12-26-galerie-en-grand-ordinateur-seul-et-un-double-clic-vaut-un-clic.md) · draft · javascript, design
 - 2026-12-24 [Les maquettes ne sont plus publiées](2026-12-24-les-maquettes-ne-sont-plus-publiees.md) · active · design, images
 - 2026-12-19 [HTML, CSS et JavaScript natifs, sans construction](2026-12-19-vanilla-stack.md) · active · html, css, javascript, architecture
 - 2026-12-19 [Police servie par le site](2026-12-19-self-hosted-font.md) · active · css, performance, design

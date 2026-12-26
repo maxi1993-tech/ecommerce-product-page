@@ -1,4 +1,5 @@
-<!-- notes.js 078f58b93a804e63de498b3ee02f7be3fdf466108d8be565053c50d99737e9e0 -->
+<!-- notes.js 8d2cabf323f5d9d07ffab9c7c36a39c16948e6f0c58d5e385e2eddeb3bf6e332 -->
 # guides
 
+- 2026-12-26 [Essayer la page dans Firefox et WebKit](2026-12-26-essayer-la-page-dans-firefox-et-webkit.md) · draft · tests, debug
 - 2026-12-24 [Garder une liste sans puces annoncée sur Safari](2026-12-24-garder-une-liste-sans-puces-annoncee-sur-safari.md) · draft · css, accessibilite

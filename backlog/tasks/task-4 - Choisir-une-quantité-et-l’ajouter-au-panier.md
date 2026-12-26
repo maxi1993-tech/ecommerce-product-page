@@ -1,14 +1,14 @@
 ---
 id: TASK-4
 title: Choisir une quantité et l’ajouter au panier
-status: Relecture
+status: À essayer
 assignee: []
 created_date: '2026-12-23T19:00:46Z'
-updated_date: '2026-12-26T19:53:07Z'
+updated_date: '2026-12-26T20:02:56Z'
 field_updated_at:
-  status: '2026-12-26T19:53:07.285Z'
+  status: '2026-12-26T20:02:56.221Z'
   labels: '2026-12-26T19:41:14.841Z'
-  content: '2026-12-26T19:53:07.285Z'
+  content: '2026-12-26T20:02:56.221Z'
 labels:
   - simple
   - calcul
@@ -40,6 +40,9 @@ workflow_history:
     from: En cours
     status: Relecture
     checked: {ac: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]}
+  - at: '2026-12-26T20:02:56Z'
+    from: Relecture
+    status: À essayer
 ---
 
 ## Description
@@ -115,6 +118,10 @@ Avant : lancer pnpm start, puis ouvrir http://127.0.0.1:4173/index.html en grand
 Fait : calcul, achat sur la page, tests 1 à 14 verts, page regardée à 320, 375, 800 et 1440 px. Test 10 descellé une fois (défilement à 200 %).
 Reste : relecture indépendante, essai par Max.
 Piège : Node avertit que src/cart.js n'a pas de type déclaré (package.json hors carte) ; les tests passent.
+
+Relecture de 92f7209 confirmée : 23 codes faussés essayés, 21 refusés. Les 15 tests d’achat sont verts dans Firefox et WebKit.
+Conseils, sans blocage : aucun test ne voit les dessins + et − échangés, ni touch-action retiré.
+En fin de carte : reporter dans la décision sur la galerie que le double-clic sur la croix a été essayé, sans effet sur « Add to cart ».
 <!-- SECTION:NOTES:END -->
 
 ## Validation
@@ -130,3 +137,7 @@ Empreinte : addd06bc210c75e11f7d3f71960698fad9719df178e283877ebb3daf3773b140
 
 - tests/cart.test.js : f57c1042227372ba5748b8539096fe7314e14dcd447cc1f9e795892bf80854e0
 - tests/browser/purchase.spec.js : 58b0fef48a1136276e90a04db3dc35d618c40afbf4822cfa47b198aef711e71e
+
+## Relecture
+
+- confirmé · version 92f72099001eb226b22e2a779d2069af2995293f · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6

@@ -34,10 +34,17 @@ function showPicture(index) {
   }
 }
 
+// Ouvre la galerie, sauf au second clic d'un double-clic, qui rouvrirait celle que le premier
+// vient de fermer. Au clavier, `detail` vaut 0.
+function openOnSingleClick(event) {
+  if (event.detail <= 1) lightbox.showModal();
+}
+
 // Ferme la galerie sur un clic dans le vide. Le fond sombre et les espaces transparents
 // appartiennent au dialog lui-même ; un clic sur l'image ou un bouton vise un de ses éléments.
+// Le second clic d'un double-clic ne ferme pas la galerie que le premier vient d'ouvrir.
 function closeOnEmptyClick(event) {
-  if (event.target === lightbox) lightbox.close();
+  if (event.target === lightbox && event.detail <= 1) lightbox.close();
 }
 
 // Ferme la galerie restée ouverte quand l'écran rétrécit et que son bouton disparaît.
@@ -56,7 +63,7 @@ for (const arrow of document.querySelectorAll('.arrow-previous')) {
 for (const arrow of document.querySelectorAll('.arrow-next')) {
   arrow.addEventListener('click', () => showPicture(shown + 1));
 }
-enlarge.addEventListener('click', () => lightbox.showModal());
+enlarge.addEventListener('click', openOnSingleClick);
 lightbox.addEventListener('click', closeOnEmptyClick);
 document.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
 window.addEventListener('resize', closeWhenNarrow);

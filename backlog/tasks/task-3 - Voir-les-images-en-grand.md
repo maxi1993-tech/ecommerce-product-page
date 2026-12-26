@@ -1,14 +1,14 @@
 ---
 id: TASK-3
 title: Voir les images en grand
-status: À essayer
+status: Relecture
 assignee: []
 created_date: '2026-12-23T19:00:46Z'
-updated_date: '2026-12-26T13:15:10Z'
+updated_date: '2026-12-26T13:24:41Z'
 field_updated_at:
-  status: '2026-12-26T13:15:10.095Z'
+  status: '2026-12-26T13:24:41.385Z'
   labels: '2026-12-26T12:34:08.842Z'
-  content: '2026-12-26T13:15:10.095Z'
+  content: '2026-12-26T13:24:41.385Z'
 labels:
   - simple
   - html
@@ -58,6 +58,13 @@ workflow_history:
   - at: '2026-12-26T13:15:10Z'
     from: Relecture
     status: À essayer
+  - at: '2026-12-26T13:17:37Z'
+    from: À essayer
+    status: En cours
+  - at: '2026-12-26T13:24:41Z'
+    from: En cours
+    status: Relecture
+    checked: {ac: [16, 17, 18, 19]}
 ---
 
 ## Description
@@ -74,6 +81,7 @@ Comportement :
 - La galerie a sa propre zone `role="status"` : celle de la page se tait quand la galerie est ouverte.
 - Attention : `.thumbnails button` trouvera huit boutons au lieu de quatre. La liste des images se lit sur les miniatures de la page seulement.
 - Un clic dans le vide ferme la galerie : le fond sombre, ou l’espace transparent autour de l’image et des miniatures. Un clic sur l’image ou entre deux miniatures ne ferme rien. Le bouton « Close » garde sa largeur de 32 px.
+- Un double-clic compte comme un seul clic, pour ouvrir comme pour fermer dans le vide. Les clics rapides sur les flèches comptent tous.
 - Si la fenêtre passe sous 800 px, la galerie se ferme, comme le menu avec `closeWhenWide`.
 
 Aspect, mesuré sur la maquette à 1440 × 900 :
@@ -103,9 +111,10 @@ Avant : lancer pnpm start, puis ouvrir http://127.0.0.1:4173/index.html sur l’
 4. Passer la souris sur la croix, puis sur une flèche : le dessin devient orange (critère 14).
 5. Cliquer sur la croix : la galerie se ferme et la page montre l’image 2 (critère 5).
 6. Rouvrir la galerie, cliquer sur l’image : rien ne se ferme. Cliquer sur le fond sombre à côté : la galerie se ferme (critère 15).
-7. Au clavier : Tab jusqu’à la grande image, Entrée, Tab jusqu’à une flèche, Entrée, puis Échap. L’image change, puis la galerie se ferme (critères 6 et 7).
-8. Rouvrir la galerie et comparer avec docs/brief/desktop-design-lightbox.jpg (critère 8).
-9. Réduire la fenêtre à la largeur d’un téléphone : la galerie se ferme, et cliquer sur l’image ne fait rien (critères 10 et 11).
+7. Double-cliquer sur la moitié gauche de la grande image : la galerie s’ouvre et reste ouverte. Double-cliquer au même endroit, dans le vide : elle se ferme et reste fermée (critères 16 et 17).
+8. Au clavier : Tab jusqu’à la grande image, Entrée, Tab jusqu’à une flèche, Entrée, puis Échap. L’image change, puis la galerie se ferme (critères 6 et 7).
+9. Rouvrir la galerie et comparer avec docs/brief/desktop-design-lightbox.jpg (critère 8).
+10. Réduire la fenêtre à la largeur d’un téléphone : la galerie se ferme, et cliquer sur l’image ne fait rien (critères 10 et 11).
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
@@ -125,6 +134,10 @@ Avant : lancer pnpm start, puis ouvrir http://127.0.0.1:4173/index.html sur l’
 - [x] #13 Galerie ouverte à 1440 px, axe ne trouve aucune faute WCAG A et AA
 - [x] #14 Dans la galerie, le dessin de « Close » est blanc et celui des flèches rgb(29, 32, 38) ; au survol, chacun passe à l’orange rgb(255, 125, 26)
 - [x] #15 À 1440 × 900, un clic sur le fond sombre à 20 px du bord gauche de la fenêtre, puis après réouverture un clic au-dessus du coin haut gauche de l’image, ferment chacun la galerie : la page garde l’image choisie et le focus est sur « Enlarge image » ; un clic sur l’image ou entre deux miniatures ne ferme rien
+- [x] #16 À 1440 × 900, un double-clic à x = 300, sur la grande image de la page, ouvre la galerie et la laisse ouverte
+- [x] #17 À 1440 × 900, galerie ouverte, un double-clic à x = 300, dans le vide au-dessus de la grande image de la page, la ferme et la laisse fermée ; ensuite, un clic simple sur la grande image la rouvre
+- [x] #18 À 1440 × 900, un clic dans le vide entre l’image de la galerie et la rangée de miniatures ferme la galerie
+- [x] #19 Dans la galerie, depuis l’image 1, un double-clic sur « Next image » affiche l’image 3 et laisse la galerie ouverte
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -154,25 +167,33 @@ Relecture de cc34d01 confirmée : 51 tests verts dans chacun des trois moteurs (
 Correction d’une note plus haut : presser sur l’image puis relâcher dans le vide ne ferme pas la galerie (Chromium, Firefox). Depuis une flèche, si.
 À trancher par Max : un double-clic sur la moitié gauche de la grande image ouvre puis referme aussitôt la galerie. Piste : ignorer le second clic.
 Hors carte : docs/spec.md, ligne 28, ne cite pas encore la fermeture par un clic à côté.
+
+Demande de Max le 2026-12-26 : corriger le double-clic. Critères 16 à 19 ajoutés, à faire. Constaté dans Chromium, Firefox et WebKit : le double-clic sur l’image ouvre puis referme ; dans le vide, il ferme puis rouvre. Piste essayée sur une copie, bonne dans les trois : ignorer le second clic (`event.detail`) à l’ouverture et à la fermeture dans le vide. Le clavier donne `detail` = 0 et doit toujours marcher.
+Critère 18 : déjà vrai dans le code, mais sans test. Critère 19 : déjà vrai, à protéger. Faire écrire les tests par `test-writer`, pas par l’auteur du code. `unseal` sert ici à ajouter des tests ; ne changer aucun test existant.
+
+Reprise pour les critères 16 à 19, faite : le second clic d’un double-clic (`event.detail` > 1) n’ouvre pas la galerie et ne la ferme pas dans le vide (src/gallery.js). check vert, 55 tests verts dans Chromium, Firefox et WebKit, page regardée à 375, 800 et 1440 px. Code écrit par claude-sonnet-5-6.
+Reste : relecture indépendante, puis essai par Max. Pas vérifié sur un vrai Mac ou iPhone.
+Piège : les flèches ne doivent pas lire `detail`, les clics rapides y comptent tous.
 <!-- SECTION:NOTES:END -->
-
-## Validation
-
-Validée par Max le 2026-12-26.
-Empreinte : aa43cd054978a45b8eede829b72513507bb893af3d5b2bfc835160cfda207a72
-
-## Tests corrigés
-
-- 2026-12-26 · tests/browser/lightbox.spec.js, tests/browser/gallery.spec.js · Aucun test ne mesurait la croix : justify-items: start, margin-bottom: 0 ou un bouton de 550 px restaient verts. Ajouter la mesure du bouton, du bord droit du dessin, de l'écart de 24 px et du clic dans le vide.
-- 2026-12-26 · tests/browser/lightbox.spec.js, tests/browser/gallery.spec.js · Max a demandé à l’essai qu’un clic à côté ferme la galerie (critère 15). Le test « 8 - la croix… » vérifiait le contraire : qu’un clic dans le vide au-dessus de l’image la laisse ouverte. Retirer ce clic et sa vérification, garder les mesures, ajouter le test 15.
-
-## Tests scellés
-
-- tests/browser/lightbox.spec.js : 5421fee9f29ff2e7afa24cd4050c412a125eaee7c27804fbf2d929078498196c
-- tests/browser/gallery.spec.js : d95acafb0c8108742578f8468b6927a1ee9d28287cffcfa4770d3c286c51cb38
 
 ## Relecture
 
 - refusé · version 5028ee6e4171d6117521c9d9944280f9f8ed3db8 · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
 - confirmé · version b0206d8d945c0a7e2c97e838aff99f8dae806c84 · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
 - confirmé · version cc34d013b700c24e06b99c39515cff1efbb4916f · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
+
+## Validation
+
+Validée par Max le 2026-12-26.
+Empreinte : eb584dbf4fa34190835145d0c648a4c8eb2da00af97f0cac608c2b84da7e162b
+
+## Tests corrigés
+
+- 2026-12-26 · tests/browser/lightbox.spec.js, tests/browser/gallery.spec.js · Aucun test ne mesurait la croix : justify-items: start, margin-bottom: 0 ou un bouton de 550 px restaient verts. Ajouter la mesure du bouton, du bord droit du dessin, de l'écart de 24 px et du clic dans le vide.
+- 2026-12-26 · tests/browser/lightbox.spec.js, tests/browser/gallery.spec.js · Max a demandé à l’essai qu’un clic à côté ferme la galerie (critère 15). Le test « 8 - la croix… » vérifiait le contraire : qu’un clic dans le vide au-dessus de l’image la laisse ouverte. Retirer ce clic et sa vérification, garder les mesures, ajouter le test 15.
+- 2026-12-26 · tests/browser/lightbox.spec.js, tests/browser/gallery.spec.js · Ajouter les tests des critères 16 à 19 (doubles-clics, vide entre l’image et les miniatures), demandés par Max après son essai. Aucun test existant ne change.
+
+## Tests scellés
+
+- tests/browser/lightbox.spec.js : 07297b42b794578bd3db044d4d991e7d9abdc06d59b3a4818b187c542e74680f
+- tests/browser/gallery.spec.js : d95acafb0c8108742578f8468b6927a1ee9d28287cffcfa4770d3c286c51cb38

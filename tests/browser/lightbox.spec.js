@@ -365,3 +365,72 @@ test('15 - un clic à côté ferme la galerie, un clic sur l’image ou entre de
     ).toBeVisible();
   }
 });
+
+// Un point à la fois sur la grande image de la page et, galerie ouverte, dans le vide à sa gauche.
+const SHARED_POINT = { x: 300, y: 400 };
+
+// Attend plus longtemps qu'un double-clic : le clic suivant est compté à part, et une mauvaise
+// ouverture ou fermeture a le temps de se produire.
+const settle = (page) => page.waitForTimeout(700);
+
+// Double-clique comme une main : la page a le temps de réagir entre les deux clics.
+async function doubleClickAt(page, { x, y }) {
+  await settle(page);
+  await page.mouse.click(x, y);
+  await page.waitForTimeout(150);
+  await page.mouse.down({ clickCount: 2 });
+  await page.mouse.up({ clickCount: 2 });
+  await settle(page);
+}
+
+// Vérifie que le point donné est dans le cadre d'une image, ou en dehors.
+async function expectPointInside(image, { x, y }, inside) {
+  const box = await image.boundingBox();
+  const within = x > box.x && x < box.x + box.width && y > box.y && y < box.y + box.height;
+  expect(within, `point ${x}, ${y} sur l’image`).toBe(inside);
+}
+
+test('16 - un double-clic sur la grande image ouvre la galerie et la laisse ouverte', async ({
+  page,
+}) => {
+  await openAt(page, 1440);
+  await expect(enlargeButton(page)).toBeVisible();
+  await expectPointInside(pageImage(page), SHARED_POINT, true);
+  await doubleClickAt(page, SHARED_POINT);
+  await expect(gallery(page), 'la galerie reste ouverte après le second clic').toBeVisible();
+});
+
+test('17 - un double-clic dans le vide ferme la galerie, qu’un clic simple rouvre', async ({
+  page,
+}) => {
+  await openAt(page, 1440);
+  await openGallery(page);
+  await expectPointInside(pageImage(page), SHARED_POINT, true);
+  await expectPointInside(galleryImage(page), SHARED_POINT, false);
+  await doubleClickAt(page, SHARED_POINT);
+  await expect(gallery(page), 'la galerie reste fermée après le second clic').toBeHidden();
+  await page.mouse.click(SHARED_POINT.x, SHARED_POINT.y);
+  await settle(page);
+  await expect(gallery(page), 'un clic simple rouvre la galerie').toBeVisible();
+});
+
+test('18 - un clic entre l’image et la rangée de miniatures ferme la galerie', async ({ page }) => {
+  await openAt(page, 1440);
+  await openGallery(page);
+  const image = await galleryImage(page).boundingBox();
+  const thumbnail = await galleryThumbnails(page).first().boundingBox();
+  const bottom = image.y + image.height;
+  expect(thumbnail.y, 'il y a du vide sous l’image').toBeGreaterThan(bottom + 20);
+  await page.mouse.click(image.x + image.width / 2, (bottom + thumbnail.y) / 2);
+  await expect(gallery(page)).toBeHidden();
+});
+
+test('19 - un double-clic sur « Next image » avance de deux images', async ({ page }) => {
+  await openAt(page, 1440);
+  await openGallery(page);
+  await expectPicture(galleryImage(page), 1);
+  const box = await gallery(page).getByRole('button', { name: 'Next image' }).boundingBox();
+  await doubleClickAt(page, { x: box.x + box.width / 2, y: box.y + box.height / 2 });
+  await expect(gallery(page), 'la galerie reste ouverte').toBeVisible();
+  await expectGalleryShows(page, 3);
+});

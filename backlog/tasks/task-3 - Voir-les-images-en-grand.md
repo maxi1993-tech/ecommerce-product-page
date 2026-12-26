@@ -1,14 +1,14 @@
 ---
 id: TASK-3
 title: Voir les images en grand
-status: Relecture
+status: En cours
 assignee: []
 created_date: '2026-12-23T19:00:46Z'
-updated_date: '2026-12-26T13:24:41Z'
+updated_date: '2026-12-26T13:33:10Z'
 field_updated_at:
-  status: '2026-12-26T13:24:41.385Z'
+  status: '2026-12-26T13:33:10.731Z'
   labels: '2026-12-26T12:34:08.842Z'
-  content: '2026-12-26T13:24:41.385Z'
+  content: '2026-12-26T13:33:10.731Z'
 labels:
   - simple
   - html
@@ -65,6 +65,9 @@ workflow_history:
     from: En cours
     status: Relecture
     checked: {ac: [16, 17, 18, 19]}
+  - at: '2026-12-26T13:33:10Z'
+    from: Relecture
+    status: En cours
 ---
 
 ## Description
@@ -174,13 +177,14 @@ Critère 18 : déjà vrai dans le code, mais sans test. Critère 19 : déjà vra
 Reprise pour les critères 16 à 19, faite : le second clic d’un double-clic (`event.detail` > 1) n’ouvre pas la galerie et ne la ferme pas dans le vide (src/gallery.js). check vert, 55 tests verts dans Chromium, Firefox et WebKit, page regardée à 375, 800 et 1440 px. Code écrit par claude-sonnet-5-6.
 Reste : relecture indépendante, puis essai par Max. Pas vérifié sur un vrai Mac ou iPhone.
 Piège : les flèches ne doivent pas lire `detail`, les clics rapides y comptent tous.
+
+Relecture de ba2ad65 refusée. Le second clic d’un double-clic est ignoré seulement sur « Enlarge image » et dans le vide ; ailleurs il agit encore, contre la phrase « Un double-clic compte comme un seul clic, pour ouvrir comme pour fermer dans le vide ». Constaté dans les trois moteurs, image 1 au départ :
+- ouvrir, 1366 × 650, double-clic en (590, 590) : le second clic touche une miniature de la galerie, image 2 au lieu de 1 ;
+- ouvrir, 1440 × 900, en (445, 411) : il touche « Previous image », image 4 au lieu de 1 ;
+- fermer dans le vide, 1440 × 900, en (464, 717) : il touche une miniature de la page, image 3 au lieu de 1 ;
+- fermer dans le vide, en (522, 878) : il suit le lien du pied de page.
+Reste : des tests pour ces cas (critères 16 et 17), puis le code. Piste essayée par le relecteur, bonne dans les trois moteurs : après une ouverture ou une fermeture dans le vide, ignorer la suite du même double-clic où qu’elle tombe, par un écouteur `click` en phase de capture sur `document`, remis à zéro dès que `detail` vaut 0 ou 1. Les clics rapides sur les flèches comptent toujours.
 <!-- SECTION:NOTES:END -->
-
-## Relecture
-
-- refusé · version 5028ee6e4171d6117521c9d9944280f9f8ed3db8 · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
-- confirmé · version b0206d8d945c0a7e2c97e838aff99f8dae806c84 · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
-- confirmé · version cc34d013b700c24e06b99c39515cff1efbb4916f · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
 
 ## Validation
 
@@ -197,3 +201,10 @@ Empreinte : eb584dbf4fa34190835145d0c648a4c8eb2da00af97f0cac608c2b84da7e162b
 
 - tests/browser/lightbox.spec.js : 07297b42b794578bd3db044d4d991e7d9abdc06d59b3a4818b187c542e74680f
 - tests/browser/gallery.spec.js : d95acafb0c8108742578f8468b6927a1ee9d28287cffcfa4770d3c286c51cb38
+
+## Relecture
+
+- refusé · version 5028ee6e4171d6117521c9d9944280f9f8ed3db8 · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
+- confirmé · version b0206d8d945c0a7e2c97e838aff99f8dae806c84 · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
+- confirmé · version cc34d013b700c24e06b99c39515cff1efbb4916f · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
+- refusé · version ba2ad65568dea29c3ce9363f367d78b24884c2dc · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6

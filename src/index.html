@@ -77,6 +77,12 @@
             height="1000"
             fetchpriority="high"
           />
+          <button
+            type="button"
+            class="enlarge"
+            aria-label="Enlarge image"
+            aria-haspopup="dialog"
+          ></button>
           <button type="button" class="arrow arrow-previous" aria-label="Previous image">
             <img src="./images/icon-previous.svg" alt="" width="12" height="18" />
           </button>
@@ -170,6 +176,85 @@
         </div>
       </div>
     </main>
+
+    <!-- La galerie en grand, ouverte depuis la grande image sur ordinateur. -->
+    <dialog class="lightbox" aria-label="Image gallery">
+      <button type="button" class="icon-button lightbox-close" aria-label="Close">
+        <svg viewBox="0 0 14 15" width="20" height="21" aria-hidden="true">
+          <path
+            d="m11.596.782 2.122 2.122L9.12 7.499l4.597 4.597-2.122 2.122L7 9.62l-4.595 4.597-2.122-2.122L4.878 7.5.282 2.904 2.404.782l4.595 4.596L11.596.782Z"
+            fill="currentColor"
+          />
+        </svg>
+      </button>
+      <div class="viewer">
+        <img
+          class="large-image"
+          src="./images/image-product-1.jpg"
+          alt="Beige and white low-top sneaker on an orange backdrop, its ridged white sole shown behind"
+          width="1000"
+          height="1000"
+          loading="lazy"
+        />
+        <button type="button" class="arrow arrow-previous" aria-label="Previous image">
+          <svg viewBox="0 0 12 18" width="12" height="18" aria-hidden="true">
+            <path d="M11 1 3 9l8 8" stroke="currentColor" stroke-width="4" fill="none" />
+          </svg>
+        </button>
+        <button type="button" class="arrow arrow-next" aria-label="Next image">
+          <svg viewBox="0 0 13 18" width="13" height="18" aria-hidden="true">
+            <path d="m2 1 8 8-8 8" stroke="currentColor" stroke-width="4" fill="none" />
+          </svg>
+        </button>
+      </div>
+      <ul class="thumbnails" aria-label="Gallery thumbnails">
+        <li>
+          <button type="button" aria-current="true">
+            <img
+              src="./images/image-product-1-thumbnail.jpg"
+              alt="Sneaker with its sole shown behind"
+              width="88"
+              height="88"
+              loading="lazy"
+            />
+          </button>
+        </li>
+        <li>
+          <button type="button">
+            <img
+              src="./images/image-product-2-thumbnail.jpg"
+              alt="Pair of sneakers on two pale stones behind a dry branch"
+              width="88"
+              height="88"
+              loading="lazy"
+            />
+          </button>
+        </li>
+        <li>
+          <button type="button">
+            <img
+              src="./images/image-product-3-thumbnail.jpg"
+              alt="Sneaker balanced on two stones over a curled orange sheet"
+              width="88"
+              height="88"
+              loading="lazy"
+            />
+          </button>
+        </li>
+        <li>
+          <button type="button">
+            <img
+              src="./images/image-product-4-thumbnail.jpg"
+              alt="Side view of the sneaker resting on stacked stones"
+              width="88"
+              height="88"
+              loading="lazy"
+            />
+          </button>
+        </li>
+      </ul>
+      <p class="visually-hidden" role="status"></p>
+    </dialog>
 
     <footer class="attribution">
       Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. Coded

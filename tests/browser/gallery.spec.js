@@ -113,7 +113,8 @@ test('4 - au clavier, Tab atteint les miniatures, Entrée et Espace choisissent'
   await openAt(page, 1440);
   const buttons = thumbnailsOf(page);
   await expect(buttons).toHaveCount(4);
-  await page.getByRole('button', { name: 'Cart', exact: true }).focus();
+  await buttons.first().focus();
+  await page.keyboard.press('Shift+Tab');
   for (let index = 0; index < 4; index += 1) {
     await page.keyboard.press('Tab');
     await expect(buttons.nth(index)).toBeFocused();

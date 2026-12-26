@@ -1,14 +1,14 @@
 ---
 id: TASK-3
 title: Voir les images en grand
-status: Relecture
+status: À essayer
 assignee: []
 created_date: '2026-12-23T19:00:46Z'
-updated_date: '2026-12-26T12:51:32Z'
+updated_date: '2026-12-26T12:55:12Z'
 field_updated_at:
-  status: '2026-12-26T12:51:32.038Z'
+  status: '2026-12-26T12:55:12.688Z'
   labels: '2026-12-26T12:34:08.842Z'
-  content: '2026-12-26T12:51:31.964Z'
+  content: '2026-12-26T12:55:12.506Z'
 labels:
   - simple
   - html
@@ -44,6 +44,9 @@ workflow_history:
   - at: '2026-12-26T12:51:32Z'
     from: En cours
     status: Relecture
+  - at: '2026-12-26T12:55:12Z'
+    from: Relecture
+    status: À essayer
 ---
 
 ## Description
@@ -132,10 +135,6 @@ Piège : en fenêtre basse la galerie est plus large que l’image, ne pas align
 Validée par Max le 2026-12-26.
 Empreinte : e914659ade35394c2723dbb2120f07243ee110183aed3af5fa3dfc101fa18ab2
 
-## Relecture
-
-- refusé · version 5028ee6e4171d6117521c9d9944280f9f8ed3db8 · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
-
 ## Tests corrigés
 
 - 2026-12-26 · tests/browser/lightbox.spec.js, tests/browser/gallery.spec.js · Aucun test ne mesurait la croix : justify-items: start, margin-bottom: 0 ou un bouton de 550 px restaient verts. Ajouter la mesure du bouton, du bord droit du dessin, de l'écart de 24 px et du clic dans le vide.
@@ -144,3 +143,8 @@ Empreinte : e914659ade35394c2723dbb2120f07243ee110183aed3af5fa3dfc101fa18ab2
 
 - tests/browser/lightbox.spec.js : a397fdeb788354d8c7db78c42d65c05be5974431384d29be07d5f0d250623c1f
 - tests/browser/gallery.spec.js : d95acafb0c8108742578f8468b6927a1ee9d28287cffcfa4770d3c286c51cb38
+
+## Relecture
+
+- refusé · version 5028ee6e4171d6117521c9d9944280f9f8ed3db8 · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
+- confirmé · version b0206d8d945c0a7e2c97e838aff99f8dae806c84 · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6

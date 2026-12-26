@@ -1,14 +1,14 @@
 ---
 id: TASK-3
 title: Voir les images en grand
-status: À essayer
+status: Relecture
 assignee: []
 created_date: '2026-12-23T19:00:46Z'
-updated_date: '2026-12-26T12:55:12Z'
+updated_date: '2026-12-26T13:06:12Z'
 field_updated_at:
-  status: '2026-12-26T12:55:12.688Z'
+  status: '2026-12-26T13:06:12.252Z'
   labels: '2026-12-26T12:34:08.842Z'
-  content: '2026-12-26T12:55:12.506Z'
+  content: '2026-12-26T13:06:12.174Z'
 labels:
   - simple
   - html
@@ -47,13 +47,21 @@ workflow_history:
   - at: '2026-12-26T12:55:12Z'
     from: Relecture
     status: À essayer
+  - at: '2026-12-26T12:59:57Z'
+    from: À essayer
+    status: En cours
+  - at: '2026-12-26T13:06:12Z'
+    checked: {ac: [15]}
+  - at: '2026-12-26T13:06:12Z'
+    from: En cours
+    status: Relecture
 ---
 
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
 ### Résultat attendu
-Sur ordinateur (dès 800 px), un clic sur la grande image ouvre la galerie en grand sur l’image affichée. Flèches et miniatures y changent l’image. La croix et Échap la ferment.
+Sur ordinateur (dès 800 px), un clic sur la grande image ouvre la galerie en grand sur l’image affichée. Flèches et miniatures y changent l’image. La croix, Échap et un clic à côté la ferment.
 
 Comportement :
 - La galerie est un `dialog` ouvert avec `showModal()`, nommé « Image gallery ». Il gère seul Échap, le fond inerte et le retour du focus, comme dans `src/menu.js`.
@@ -62,6 +70,7 @@ Comportement :
 - `shown` et `showPicture`, dans `src/gallery.js`, restent le seul endroit qui garde l’image affichée. `showPicture` met à jour la page et la galerie ensemble : image, texte, miniature marquée, annonce.
 - La galerie a sa propre zone `role="status"` : celle de la page se tait quand la galerie est ouverte.
 - Attention : `.thumbnails button` trouvera huit boutons au lieu de quatre. La liste des images se lit sur les miniatures de la page seulement.
+- Un clic dans le vide ferme la galerie : le fond sombre, ou l’espace transparent autour de l’image et des miniatures. Un clic sur l’image ou entre deux miniatures ne ferme rien. Le bouton « Close » garde sa largeur de 32 px.
 - Si la fenêtre passe sous 800 px, la galerie se ferme, comme le menu avec `closeWhenWide`.
 
 Aspect, mesuré sur la maquette à 1440 × 900 :
@@ -79,7 +88,7 @@ Test existant à adapter : dans `tests/browser/gallery.spec.js`, le test 4 atten
 
 ### Hors périmètre
 - Galerie sur téléphone : Max a choisi non le 26 décembre 2026. Sous 800 px, rien ne change.
-- Fermeture par un clic à côté de l’image, touches fléchées du clavier, zoom, glissement du doigt, animation, blocage du défilement de la page derrière.
+- Touches fléchées du clavier, zoom, glissement du doigt, animation, blocage du défilement de la page derrière.
 - Quantité et panier (TASK-4 et TASK-5).
 - Les flèches de la page restent cachées sur ordinateur. Les autres tests existants restent verts sans être modifiés.
 
@@ -90,9 +99,10 @@ Avant : lancer pnpm start, puis ouvrir http://127.0.0.1:4173/index.html sur l’
 3. Cliquer sur la deuxième miniature de la galerie : l’image 2 s’affiche, sa miniature a la bordure orange (critère 4).
 4. Passer la souris sur la croix, puis sur une flèche : le dessin devient orange (critère 14).
 5. Cliquer sur la croix : la galerie se ferme et la page montre l’image 2 (critère 5).
-6. Au clavier : Tab jusqu’à la grande image, Entrée, Tab jusqu’à une flèche, Entrée, puis Échap. L’image change, puis la galerie se ferme (critères 6 et 7).
-7. Rouvrir la galerie et comparer avec docs/brief/desktop-design-lightbox.jpg (critère 8).
-8. Réduire la fenêtre à la largeur d’un téléphone : la galerie se ferme, et cliquer sur l’image ne fait rien (critères 10 et 11).
+6. Rouvrir la galerie, cliquer sur l’image : rien ne se ferme. Cliquer sur le fond sombre à côté : la galerie se ferme (critère 15).
+7. Au clavier : Tab jusqu’à la grande image, Entrée, Tab jusqu’à une flèche, Entrée, puis Échap. L’image change, puis la galerie se ferme (critères 6 et 7).
+8. Rouvrir la galerie et comparer avec docs/brief/desktop-design-lightbox.jpg (critère 8).
+9. Réduire la fenêtre à la largeur d’un téléphone : la galerie se ferme, et cliquer sur l’image ne fait rien (critères 10 et 11).
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
@@ -111,6 +121,7 @@ Avant : lancer pnpm start, puis ouvrir http://127.0.0.1:4173/index.html sur l’
 - [x] #12 Dans la galerie, une zone role="status" invisible dit « Image 2 of 4 » après passage à l’image 2, avec le bon numéro à chaque changement
 - [x] #13 Galerie ouverte à 1440 px, axe ne trouve aucune faute WCAG A et AA
 - [x] #14 Dans la galerie, le dessin de « Close » est blanc et celui des flèches rgb(29, 32, 38) ; au survol, chacun passe à l’orange rgb(255, 125, 26)
+- [x] #15 À 1440 × 900, un clic sur le fond sombre à 20 px du bord gauche de la fenêtre, puis après réouverture un clic au-dessus du coin haut gauche de l’image, ferment chacun la galerie : la page garde l’image choisie et le focus est sur « Enlarge image » ; un clic sur l’image ou entre deux miniatures ne ferme rien
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -128,23 +139,31 @@ Relecture 1 refusée (version 5028ee6). À corriger :
 Reprise après refus, faite : bouton « Close » de 32 px centré sur la croix (marge dans src/style.css), test 8 sur sa place à 1440 × 900 et 800 × 500, check vert, page regardée à 375, 800 et 1440 px. Code écrit par claude-sonnet-5-6.
 Reste : nouvelle relecture indépendante, puis essai par Max. Safari et Firefox pas essayés.
 Piège : en fenêtre basse la galerie est plus large que l’image, ne pas aligner la croix avec align-self: flex-end.
+
+Essai de Max le 2026-12-26, non : « le clic en dehors de la modal ne ferme pas ». Critère 15 ajouté, à faire. Le test « 8 - la croix… » vérifie aujourd’hui qu’un clic dans le vide ne ferme rien : c’est devenu faux. Le rouvrir avec `card.js unseal`, retirer seulement ces deux dernières lignes de sa boucle, garder ses mesures (bouton de 32 px compris), puis ajouter le test du critère 15.
+Essai dans Firefox et WebKit (le moteur de Safari) sur la version be93179 : 50 tests sur 50 verts dans chacun. Pas vérifié sur un vrai Mac ou iPhone.
+
+Reprise pour le critère 15, faite : un clic dont la cible est le dialog lui-même ferme la galerie (src/gallery.js). check vert, 102 tests verts dans Firefox et WebKit, page regardée à 375, 800 et 1440 px. Code écrit par claude-sonnet-5-6.
+Reste : relecture indépendante, puis essai par Max. Pas vérifié sur un vrai Mac ou iPhone.
+Piège : Firefox et WebKit installés (1586, 2405) ne sont pas ceux de Playwright 1.65.2, il a fallu donner leur chemin (executablePath). Presser sur l'image et relâcher dans le vide ferme aussi la galerie.
 <!-- SECTION:NOTES:END -->
-
-## Validation
-
-Validée par Max le 2026-12-26.
-Empreinte : e914659ade35394c2723dbb2120f07243ee110183aed3af5fa3dfc101fa18ab2
-
-## Tests corrigés
-
-- 2026-12-26 · tests/browser/lightbox.spec.js, tests/browser/gallery.spec.js · Aucun test ne mesurait la croix : justify-items: start, margin-bottom: 0 ou un bouton de 550 px restaient verts. Ajouter la mesure du bouton, du bord droit du dessin, de l'écart de 24 px et du clic dans le vide.
-
-## Tests scellés
-
-- tests/browser/lightbox.spec.js : a397fdeb788354d8c7db78c42d65c05be5974431384d29be07d5f0d250623c1f
-- tests/browser/gallery.spec.js : d95acafb0c8108742578f8468b6927a1ee9d28287cffcfa4770d3c286c51cb38
 
 ## Relecture
 
 - refusé · version 5028ee6e4171d6117521c9d9944280f9f8ed3db8 · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
 - confirmé · version b0206d8d945c0a7e2c97e838aff99f8dae806c84 · auteur claude-sonnet-5-6 · relecteur claude-opus-5-6
+
+## Validation
+
+Validée par Max le 2026-12-26.
+Empreinte : aa43cd054978a45b8eede829b72513507bb893af3d5b2bfc835160cfda207a72
+
+## Tests corrigés
+
+- 2026-12-26 · tests/browser/lightbox.spec.js, tests/browser/gallery.spec.js · Aucun test ne mesurait la croix : justify-items: start, margin-bottom: 0 ou un bouton de 550 px restaient verts. Ajouter la mesure du bouton, du bord droit du dessin, de l'écart de 24 px et du clic dans le vide.
+- 2026-12-26 · tests/browser/lightbox.spec.js, tests/browser/gallery.spec.js · Max a demandé à l’essai qu’un clic à côté ferme la galerie (critère 15). Le test « 8 - la croix… » vérifiait le contraire : qu’un clic dans le vide au-dessus de l’image la laisse ouverte. Retirer ce clic et sa vérification, garder les mesures, ajouter le test 15.
+
+## Tests scellés
+
+- tests/browser/lightbox.spec.js : 5421fee9f29ff2e7afa24cd4050c412a125eaee7c27804fbf2d929078498196c
+- tests/browser/gallery.spec.js : d95acafb0c8108742578f8468b6927a1ee9d28287cffcfa4770d3c286c51cb38

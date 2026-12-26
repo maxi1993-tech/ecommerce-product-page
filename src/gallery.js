@@ -34,6 +34,12 @@ function showPicture(index) {
   }
 }
 
+// Ferme la galerie sur un clic dans le vide. Le fond sombre et les espaces transparents
+// appartiennent au dialog lui-même ; un clic sur l'image ou un bouton vise un de ses éléments.
+function closeOnEmptyClick(event) {
+  if (event.target === lightbox) lightbox.close();
+}
+
 // Ferme la galerie restée ouverte quand l'écran rétrécit et que son bouton disparaît.
 function closeWhenNarrow() {
   if (lightbox.open && !enlarge.checkVisibility()) lightbox.close();
@@ -51,5 +57,6 @@ for (const arrow of document.querySelectorAll('.arrow-next')) {
   arrow.addEventListener('click', () => showPicture(shown + 1));
 }
 enlarge.addEventListener('click', () => lightbox.showModal());
+lightbox.addEventListener('click', closeOnEmptyClick);
 document.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
 window.addEventListener('resize', closeWhenNarrow);

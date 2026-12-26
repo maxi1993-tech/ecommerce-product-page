@@ -234,8 +234,6 @@ test('8 - la croix est un petit bouton, au-dessus du bord droit de l’image', a
     expectNear(button.width, 32, 'largeur du bouton « Close »');
     expectNear(drawing.x + drawing.width, image.x + image.width, 'bord droit de la croix');
     expectNear(image.y - (drawing.y + drawing.height), 24, 'écart entre la croix et l’image');
-    await page.mouse.click(image.x + 16, drawing.y + drawing.height / 2);
-    await expect(gallery(page)).toBeVisible();
   }
 });
 
@@ -329,5 +327,41 @@ test('14 - les dessins de la galerie deviennent orange au survol', async ({ page
     expectNear(drawing[side], size, `dessin de ${name}`);
     await button.hover();
     await expect(path).toHaveCSS(property, ORANGE);
+  }
+});
+
+test('15 - un clic à côté ferme la galerie, un clic sur l’image ou entre deux miniatures non', async ({
+  page,
+}) => {
+  await openAt(page, 1440);
+  await pageThumbnails(page).nth(2).click();
+  await openGallery(page);
+  const image = await galleryImage(page).boundingBox();
+  // Le vide du second point est à la hauteur de la croix, à l’autre bout de l’image.
+  for (const [place, x, y, number] of [
+    ['sur le fond sombre', 20, 450, 4],
+    ['au-dessus du coin haut gauche de l’image', image.x + 16, image.y - 34, 1],
+  ]) {
+    await gallery(page).getByRole('button', { name: 'Next image' }).click();
+    await page.mouse.click(x, y);
+    await expect(gallery(page), `un clic ${place} ferme la galerie`).toBeHidden();
+    await expect(enlargeButton(page)).toBeFocused();
+    await expectPicture(pageImage(page), number);
+    await expectMarked(pageThumbnails(page), number);
+    await openGallery(page);
+  }
+
+  await page.mouse.click(image.x + image.width / 2, image.y + image.height / 2);
+  await expect(gallery(page), 'un clic sur l’image ne ferme rien').toBeVisible();
+  const thumbnails = await galleryThumbnails(page).all();
+  expect(thumbnails).toHaveLength(4);
+  const boxes = await Promise.all(thumbnails.map((thumbnail) => thumbnail.boundingBox()));
+  for (const [index, box] of boxes.slice(0, 3).entries()) {
+    const middle = (box.x + box.width + boxes[index + 1].x) / 2;
+    await page.mouse.click(middle, box.y + box.height / 2);
+    await expect(
+      gallery(page),
+      `un clic entre les miniatures ${index + 1} et ${index + 2} ne ferme rien`,
+    ).toBeVisible();
   }
 });

@@ -1,12 +1,12 @@
 ---
 id: TASK-4
 title: Choisir une quantité et l’ajouter au panier
-status: À essayer
+status: Terminé
 assignee: []
 created_date: '2026-12-23T19:00:46Z'
-updated_date: '2026-12-26T20:02:56Z'
+updated_date: '2026-12-26T20:19:42Z'
 field_updated_at:
-  status: '2026-12-26T20:02:56.221Z'
+  status: '2026-12-26T20:19:42.818Z'
   labels: '2026-12-26T19:41:14.841Z'
   content: '2026-12-26T20:02:56.221Z'
 labels:
@@ -43,6 +43,9 @@ workflow_history:
   - at: '2026-12-26T20:02:56Z'
     from: Relecture
     status: À essayer
+  - at: '2026-12-26T20:19:42Z'
+    from: À essayer
+    status: Terminé
 ---
 
 ## Description

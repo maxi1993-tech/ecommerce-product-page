@@ -32,7 +32,7 @@ Fidélité aux maquettes sur téléphone, et gestes habituels d’une fenêtre s
 ## Conséquences
 
 - Un écouteur `click` en capture sur tout le document arrête la suite du double-clic, grâce à `event.detail`. Un troisième clic rapide au même endroit est ignoré aussi.
-- Le double-clic sur la croix n’est pas couvert. À revoir avec TASK-4, si « Add to cart » peut se trouver derrière.
+- Le double-clic sur la croix n’est pas couvert. Essayé pour TASK-4 dans Chromium : « Add to cart », + et − ne sont jamais derrière, aux tailles essayées. À revoir avec TASK-5 : à 800 × 500 avec le texte à 200 %, le bouton du panier s’y trouve.
 - La spec ne cite encore que la croix et Échap.
 
 ## Références

@@ -4,9 +4,9 @@ title: Voir et vider le panier
 status: À faire
 assignee: []
 created_date: '2026-12-23T19:00:46Z'
-updated_date: '2026-12-26T19:41:14Z'
+updated_date: '2026-12-27T18:54:08Z'
 field_updated_at:
-  content: '2026-12-26T19:41:14.923Z'
+  content: '2026-12-27T18:54:08.544Z'
 labels:
   - simple
 dependencies:
@@ -38,4 +38,7 @@ Ouvrir le panier, lire « $125.00 x 3 $375.00 », le vider et lire « Your cart 
 - Vérifier le volet à 320 px, avec le texte à 200 %, et la fermeture avec Échap.
 
 - Vu en préparant TASK-4, le 26 décembre 2026 : à 800 × 500 avec le texte à 200 %, page défilée, le bouton « Cart » se trouve derrière la croix de la galerie. Un double-clic sur la croix pourrait alors ouvrir le panier. À essayer.
+
+- Demandé par Max le 27 décembre 2026 : le relecteur, pas la séance principale, vérifie qu’aucun essai n’est sauté ni effacé, et met quelques erreurs exprès dans une copie pour voir si les essais les attrapent. Le résultat s’écrit ici.
+- Après la fusion, rien ne doit rester à enregistrer dans le projet : c’est la preuve attendue par ANCIENNE-8 de l’usine (l’ex-TASK-8).
 <!-- SECTION:NOTES:END -->
